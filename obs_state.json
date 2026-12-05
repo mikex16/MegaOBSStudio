@@ -1,100 +1,94 @@
 {
     "connection_status": "connected",
-    "connection_message": "Connected to Easyslides (192.168.0.155:9701) as OBS-Overlay",
+    "connection_message": "Connected to Easyslides (192.168.8.11:9701) as OBS-Overlay",
     "mode": "multicast",
     "show_running": true,
     "is_black": false,
     "is_clear": false,
     "cur_slide_no": 7,
-    "total_slides": 10,
+    "total_slides": 9,
     "alert_text": "",
     "item": {
-        "remote_item_id": 2,
+        "remote_item_id": 3,
         "type": "D",
-        "title1": "TERCURAH DARAH TUHANKU - KK 242",
-        "title2": "",
-        "author": "KK 242",
-        "copyright": "Kidung Keesaan (C) Yayasan Musik Gereja Indonesia (YAMUGER)",
-        "songkey": "C",
+        "title1": "04. GITA SORGA / HAI SIARKAN DI GUNUNG / DARI PULAU DAN BENUA",
+        "title2": "5 Dis (#4 Persembahan) & 6 Dis (#1 Opening)",
+        "author": "Tenney",
+        "copyright": "",
+        "songkey": "D - E",
         "capo": "-1",
         "slides": [
             {
                 "slide_no": 1,
                 "section": "Verse 1",
-                "region1": "TERCURAH DARAH TUHANKU DI BUKIT GOLGOTA;\nYANG MAU BERTOBAT, DITEBUS, TERHAPUS DOSANYA,",
+                "region1": "GITA SORGA BERGEMA, LAHIR RAJA MULIA\nDAMAI DAN SEJAHTERA TURUN DALAM DUNIA",
                 "region2": ""
             },
             {
                 "slide_no": 2,
                 "section": "Verse 1",
-                "region1": "TERHAPUS DOSANYA, TERHAPUS DOSANYA,\nYANG MAU BERTOBAT, DITEBUS, TERHAPUS DOSANYA.",
+                "region1": "BANGSA-BANGSA BANGKITLAH DAN BERSORAKLAH SERTA\nPERMAKLUMKAN KHABAR BAIK\nLAHIR KRISTUS T'RANG AJAIB\nGITA SORGA BERGEMA, LAHIR RAJA MULIA",
                 "region2": ""
             },
             {
                 "slide_no": 3,
-                "section": "Verse 2",
-                "region1": "PENYAMUN YANG DI SISI-NYA DIB’RI ANUGERAH;\nPUN AKU YANG PENUH CELA DIBASUH DARAH-NYA,",
+                "section": "Verse 1",
+                "region1": "YANG DI SORGA DISEMBAH, KRISTUS RAJA YANG BAKA\nLAHIR DALAM DUNIA DAN MARIA BUNDANYA",
                 "region2": ""
             },
             {
                 "slide_no": 4,
-                "section": "Verse 2",
-                "region1": "TERHAPUS DOSANYA, TERHAPUS DOSANYA,\nYANG MAU BERTOBAT, DITEBUS, TERHAPUS DOSANYA.",
+                "section": "Verse 1",
+                "region1": "DALAM DAGING DIKENAL, FIRMAN ALLAH YANG KEKAL\nDALAM ANAK YANG KECIL NYATALAH IMMANUEL\nGITA SORGA BERGEMA, LAHIR RAJA MULIA",
                 "region2": ""
             },
             {
                 "slide_no": 5,
-                "section": "Verse 3",
-                "region1": "YA ANAK DOMBA, DARAH-MU TAK HILANG KUASANYA,\nSEHINGGA S’LAMAT UMAT-MU DAN SUCI S’LAMANYA,",
+                "section": "Verse 2",
+                "region1": "GO TELL IT ON THE MOUNTAIN, OVER THE HILLS AND EVERYWHERE\nGO TELL IT ON THE MOUNTAIN, THAT JESUS CHRIST IS BORN",
                 "region2": ""
             },
             {
                 "slide_no": 6,
-                "section": "Verse 3",
-                "region1": "DAN SUCI S’LAMANYA, DAN SUCI S’LAMANYA,\nSEHINGGA S’LAMAT UMAT-MU DAN SUCI S’LAMANYA.",
+                "section": "Verse 2",
+                "region1": "HAI, SIARKAN DI GUNUNG, DI BUKIT DAN DI MANA JUA\nHAI, SIARKAN DI GUNUNG, LAHIRNYA ALMASIH",
                 "region2": ""
             },
             {
                 "slide_no": 7,
-                "section": "Verse 4",
-                "region1": "SEJAK KUPANDANG SALIB-MU DENGAN IMAN TEGUH,\nKUPUJI KASIH-MU TERUS SEUMUR HIDUPKU,",
+                "section": "Verse 3",
+                "region1": "GLOOOORIA, IN EXCELSIS DEO\nGLORIA, IN EXCELSIS DEO",
                 "region2": ""
             },
             {
                 "slide_no": 8,
-                "section": "Verse 4",
-                "region1": "SEUMUR HIDUPKU, SEUMUR HIDUPKU,\nKUPUJI KASIH-MU TERUS SEUMUR HIDUPKU.",
+                "section": "Verse 3",
+                "region1": "DARI PULAU DAN BENUA, TERDENGAR SELALU T'RUS\nLAGU PUJIAN SEMUA, BAGI NAMA PENEBUS",
                 "region2": ""
             },
             {
                 "slide_no": 9,
-                "section": "Verse 5",
-                "region1": "DAN JIKA NANTI LIDAHKU TAK LAGI BERGERAK,\nTETAP KUPUJI KUASA-MU DI SURGA-MU KELAK,",
-                "region2": ""
-            },
-            {
-                "slide_no": 10,
-                "section": "Verse 5",
-                "region1": "DI SURGA-MU KELAK, DI SURGA-MU KELAK,\nTETAP KUPUJI KUASA-MU DI SURGA-MU KELAK.",
+                "section": "Verse 3",
+                "region1": "TINGGI-TINGGI DALAM SORGA, TENT'RA TUHAN YANG KUDUS\nTAK LELAH MENYANYI JUGA DI HADAPAN PENEBUS",
                 "region2": ""
             }
         ]
     },
     "active_slide": {
         "slide_no": 7,
-        "section": "Verse 4",
-        "region1": "SEJAK KUPANDANG SALIB-MU DENGAN IMAN TEGUH,\nKUPUJI KASIH-MU TERUS SEUMUR HIDUPKU,",
+        "section": "Verse 3",
+        "region1": "GLOOOORIA, IN EXCELSIS DEO\nGLORIA, IN EXCELSIS DEO",
         "region2": ""
     },
     "next_slide": {
         "slide_no": 8,
-        "section": "Verse 4",
-        "region1": "SEUMUR HIDUPKU, SEUMUR HIDUPKU,\nKUPUJI KASIH-MU TERUS SEUMUR HIDUPKU.",
+        "section": "Verse 3",
+        "region1": "DARI PULAU DAN BENUA, TERDENGAR SELALU T'RUS\nLAGU PUJIAN SEMUA, BAGI NAMA PENEBUS",
         "region2": ""
     },
-    "updated_at_ms": 1795335102738,
-    "daemon_running": false,
-    "daemon_pid": 18288,
+    "updated_at_ms": 1796449087579,
+    "daemon_running": true,
+    "daemon_pid": 16812,
     "host": "127.0.0.1",
     "port": 9701
 }

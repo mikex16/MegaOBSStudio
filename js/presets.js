@@ -11,31 +11,31 @@
  * ============================================================================
  */
 /**
- * SIB Kawasan Papar 2026 - Kebaktian Natal & Graduasi PKK
- * Event Theme: "Aku Kecil, Aku Berharga" (Mikha 5:1-3)
- * Venue: Gereja SIB Kayau | Speaker: Pta. Tinggih Sulog | Organizer: Welter Lainor (Pengerusi PKK)
+ * SIB Kawasan Papar 2026 - Kebaktian Natal
+ * Event Theme: "Kristus Datang Membawa Pengharapan Bagi Dunia" (Lukas 2:11)
+ * Dates: 5 – 6 Disember 2026 | Venue: Dewan Kg Marahang
+ * Perasmi: Pta. Tinggih Sulog (Ketua Kawasan) | Pengkhotbah: Rev. Stephen Rining Upai
  */
 
 window.SIBChurchPresets = {
   churchInfo: {
-    name: "SIB KAWASAN PAPAR 2026",
-    fullName: "Pelayanan Kanak-Kanak (PKK) SIB Kawasan Papar",
+    name: "SIB KAWASAN PAPAR",
+    fullName: "Sidang Injil Borneo (SIB) Kawasan Papar",
     denomination: "Sidang Injil Borneo (SIB Sabah)",
-    venue: "Gereja SIB Kayau",
-    motto: "Aku Kecil, Aku Berharga (Mikha 5:1â€“3)",
-    tagline: "Sambutan Natal & Graduasi PKK Tahun 2026",
-    location: "Gereja SIB Kayau, Papar, Sabah",
-    serviceTitle: "KEBAKTIAN NATAL & GRADUASI PKK",
-    serviceSubtitle: "SAMBUTAN NATAL & GRADUASI KANAK-KANAK 2026",
-    eventTheme: "Aku Kecil, Aku Berharga",
-    eventScripture: "Mikha 5:1â€“3",
-    eventDate: "22 Nov 2026",
-    eventDay: "Ahad",
-    eventTime: "9.30 Pagi",
-    dressCode: "Warna Baju: Biru",
-    organizer: "Welter Lainor â€” Pengerusi PKK SIB Kawasan Papar",
+    venue: "Dewan Kg Marahang",
+    motto: "Tema: Kristus Datang Membawa Pengharapan Bagi Dunia (Lukas 2:11)",
+    tagline: "Kebaktian Natal SIB Kawasan Papar 2026",
+    location: "Dewan Kg Marahang, Papar, Sabah",
+    serviceTitle: "KEBAKTIAN NATAL 2026",
+    serviceSubtitle: "DEWAN KG MARAHANG • 5 – 6 DIS 2026",
+    eventTheme: "Kristus Datang Membawa Pengharapan Bagi Dunia",
+    eventScripture: "Lukas 2:11",
+    eventDate: "5 – 6 Disember 2026",
+    eventDay: "Sabtu (Malam Sabtu)",
+    eventTime: "7.00 Malam",
+    organizer: "Pta. Jolis Boliking (Pengerusi Pelaksana) • Pta. Tinggih Sulog (Perasmi / Ketua Kawasan)",
     socials: {
-      facebook: "PKK SIB Kawasan Papar",
+      facebook: "SIB Kawasan Papar",
       youtube: "SIB Kawasan Papar",
       whatsapp: "+60 1x-xxx xxxx",
       website: "sibkawasanpapar.org"
@@ -47,73 +47,98 @@ window.SIBChurchPresets = {
       reference: "Persembahan / Perpuluhan",
       qrCodeUrl: "./assets/qr-offering.jpg",
       logoUrl: "./assets/logo-sib.png",
-      verse: "Biarkanlah anak-anak itu datang kepada-Ku, janganlah menghalang-halangi mereka, sebab orang-orang seperti itulah yang empunya Kerajaan Sorga. â€” Matius 19:14"
+      verse: "Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud. — Lukas 2:11"
     },
     schedule: [
-      { day: "22 NOV 2026", event: "Ketibaan Jemaat & Graduan", time: "09:00 AM" },
-      { day: "AHAD", event: "Kebaktian Natal & Firman Tuhan", time: "09:30 AM" },
-      { day: "AHAD", event: "Upacara Graduasi PKK 2026", time: "10:45 AM" },
-      { day: "AHAD", event: "Persembahan Kanak-Kanak & Jamuan", time: "11:30 AM" }
+      { day: "7.00 – 7.30 MLM", event: "Ketibaan Jemaah", time: "Perasmi & Pengkhotbah" },
+      { day: "7.30 MALAM", event: "Pembukaan & Perasmian", time: "Pta. Jolis & Pta. Tinggih" },
+      { day: "8.00 MALAM", event: "Pujian, Khotbah & Kesaksian", time: "Rev. Stephen Rining Upai" },
+      { day: "10.00 MALAM", event: "Doa Penutup & Jamuan", time: "Sesi Bergambar & Bersurai" }
     ],
-    ticker: "Shalom! Selamat Datang ke Kebaktian Natal & Graduasi PKK SIB Kawasan Papar 2026 â€¢ Tema: 'Aku Kecil, Aku Berharga' (Mikha 5:1â€“3) â€¢ Tempat: Gereja SIB Kayau â€¢ Pengkhotbah: Pta. Tinggih Sulog â€¢ Tarikh: 22 Nov 2026 (Ahad 9.30 Pagi) â€¢ Warna Baju: Biru â€¢ Pengerusi PKK: Welter Lainor â€¢ Tuhan Yesus Memberkati!"
+    ticker: "Shalom! Selamat Datang ke Kebaktian Natal SIB Kawasan Papar 2026 • Tema: \"Kristus Datang Membawa Pengharapan Bagi Dunia\" (Lukas 2:11) • Tarikh: 5 – 6 Disember 2026 • Tempat: Dewan Kg Marahang • Perasmi: Pta. Tinggih Sulog (Ketua Kawasan) • Pengkhotbah: Rev. Stephen Rining Upai • Tuhan Yesus Memberkati!"
   },
 
   sermonPresets: [
     {
-      title: "Aku Kecil, Aku Berharga",
+      title: "Kristus Datang Membawa Pengharapan Bagi Dunia",
+      speaker: "Rev. Stephen Rining Upai",
+      role: "Pengkhotbah Kebaktian Natal SIB Kawasan Papar",
+      scripture: "Lukas 2:11",
+      series: "Kebaktian Natal SIB Kawasan Papar 2026"
+    },
+    {
+      title: "Ucapan Perasmian Kebaktian Natal 2026",
       speaker: "Pta. Tinggih Sulog",
-      role: "Pengkhotbah Kebaktian Natal & Graduasi PKK",
-      scripture: "Mikha 5:1â€“3",
-      series: "Sambutan Natal & Graduasi PKK 2026"
+      role: "Perasmi • Ketua Kawasan SIB Kawasan Papar",
+      scripture: "Lukas 2:11",
+      series: "Kebaktian Natal SIB Kawasan Papar 2026"
     },
     {
-      title: "Ucapan & Amanat Graduasi PKK",
-      speaker: "Welter Lainor",
-      role: "Pengerusi PKK SIB Kawasan Papar",
-      scripture: "Amsal 22:6",
-      series: "Graduasi Kanak-Kanak 2026"
+      title: "Ucapan Pengerusi Pelaksana",
+      speaker: "Pta. Jolis Boliking",
+      role: "Pengerusi Pelaksana Kebaktian Natal 2026",
+      scripture: "Lukas 2:11",
+      series: "Kebaktian Natal SIB Kawasan Papar 2026"
     },
     {
-      title: "Kanak-Kanak di Mata Yesus",
-      speaker: "Pta. Tinggih Sulog",
-      role: "Pengkhotbah Jemputan",
-      scripture: "Matius 19:13â€“15",
-      series: "Siri Kasih Kristus"
+      title: "Kata Alu-aluan Pengacara Ibadah",
+      speaker: "Dkn. Benny (MC)",
+      role: "Pengacara Ibadah Kebaktian Natal 2026",
+      scripture: "Lukas 2:10–11",
+      series: "Sabtu, 5 Disember 2026 (Malam Sabtu)"
     },
     {
-      title: "Terang Bintang Betlehem",
-      speaker: "Pemimpin Ibadah",
-      role: "Pelayanan Kanak-Kanak SIB",
-      scripture: "Lukas 2:10â€“14",
-      series: "Khabar Sukacita Natal"
+      title: "Doa Pembukaan",
+      speaker: "Pst. Markus Barokh",
+      role: "Doa Pembukaan Kebaktian Natal 2026",
+      scripture: "Lukas 2:11",
+      series: "Sabtu, 5 Disember 2026 (Malam Sabtu)"
+    },
+    {
+      title: "Persembahan Pembukaan",
+      speaker: "SIB Pekan Papar",
+      role: "Persembahan Pembukaan Kebaktian Natal",
+      scripture: "Lukas 2:14",
+      series: "Kebaktian Natal SIB Kawasan Papar 2026"
+    },
+    {
+      title: "Pungutan Persembahan Kasih",
+      speaker: "Dkn. Mishak Roben",
+      role: "Doa Pungutan Persembahan",
+      scripture: "2 Korintus 9:7",
+      series: "Kebaktian Natal SIB Kawasan Papar 2026"
+    },
+    {
+      title: "Sesi Kesaksian & Pelayanan",
+      speaker: "AMK & AJK Pelaksana, PMM, Para Pastor",
+      role: "Kesaksian Kebaktian Natal SIB Kawasan Papar",
+      scripture: "Lukas 2:11",
+      series: "Kebaktian Natal SIB Kawasan Papar 2026"
+    },
+    {
+      title: "Doa Penutup, Makan & Minum",
+      speaker: "Rev. Stephen Rining Upai",
+      role: "Pengkhotbah • Doa Penutup & Berkat",
+      scripture: "Bilangan 6:24–26",
+      series: "Kebaktian Natal SIB Kawasan Papar 2026"
     }
   ],
 
   scripturePresets: [
     {
-      ref: "Mikha 5:1â€“3",
+      ref: "Lukas 2:11",
       version: "Alkitab TB",
-      text: "Tetapi engkau, hai Betlehem Efrata, hai yang terkecil di antara kaum-kaum Yehuda, dari padamu akan bangkit bagi-Ku seorang yang akan memerintah Israel, yang permulaannya sudah sejak purbakala, sejak dahulu kala."
+      text: "Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud."
     },
     {
-      ref: "Matius 19:14",
-      version: "Alkitab TB",
-      text: "Tetapi Yesus berkata: 'Biarkanlah anak-anak itu, janganlah menghalang-halangi mereka datang kepada-Ku; sebab orang-orang yang seperti itulah yang empunya Kerajaan Sorga.'"
-    },
-    {
-      ref: "Lukas 2:10â€“11",
+      ref: "Lukas 2:10–11",
       version: "Alkitab TB",
       text: "Lalu kata malaikat itu kepada mereka: 'Jangan takut, sebab sesungguhnya aku memberitakan kepadamu kesukaan besar untuk seluruh bangsa: Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud.'"
     },
     {
-      ref: "Amsal 22:6",
+      ref: "Lukas 2:14",
       version: "Alkitab TB",
-      text: "Didiklah orang muda menurut jalan yang patut baginya, maka pada masa tuanya pun ia tidak akan menyimpang dari pada jalan itu."
-    },
-    {
-      ref: "Mazmur 139:13â€“14",
-      version: "Alkitab TB",
-      text: "Sebab Engkaulah yang membentuk buah pinggangku, menenun aku dalam kandungan ibuku. Aku bersyukur kepada-Mu oleh karena kejadianku dahsyat dan ajaib; ajaib apa yang Kaubuat, dan jiwaku benar-benar menyadarinya."
+      text: "Kemuliaan bagi Allah di tempat yang mahatinggi dan damai sejahtera di bumi di antara manusia yang berkenan kepada-Nya."
     },
     {
       ref: "Yesaya 9:5",
@@ -121,7 +146,22 @@ window.SIBChurchPresets = {
       text: "Sebab seorang anak telah lahir untuk kita, seorang putera telah diberikan untuk kita; lambang pemerintahan ada di atas bahunya, dan namanya disebutkan orang: Penasihat Ajaib, Allah yang Perkasa, Bapa yang Kekal, Raja Damai."
     },
     {
-      ref: "Bilangan 6:24â€“26",
+      ref: "Roma 15:13",
+      version: "Alkitab TB",
+      text: "Semoga Allah, sumber pengharapan, memenuhi kamu dengan segala sukacita dan damai sejahtera dalam iman kamu, supaya oleh kekuatan Roh Kudus kamu berlimpah-limpah dalam pengharapan."
+    },
+    {
+      ref: "Yohanes 3:16",
+      version: "Alkitab TB",
+      text: "Karena begitu besar kasih Allah akan dunia ini, sehingga Ia telah mengaruniakan Anak-Nya yang tunggal, supaya setiap orang yang percaya kepada-Nya tidak binasa, melainkan beroleh hidup yang kekal."
+    },
+    {
+      ref: "2 Korintus 9:7",
+      version: "Alkitab TB",
+      text: "Hendaklah masing-masing memberikan menurut kerelaan hatinya, jangan dengan sedih hati atau karena paksaan, sebab Allah mengasihi orang yang memberi dengan sukacita."
+    },
+    {
+      ref: "Bilangan 6:24–26",
       version: "Alkitab TB",
       text: "TUHAN memberkati engkau dan melindungi engkau; TUHAN menyinari engkau dengan wajah-Nya dan memberi engkau kasih karunia; TUHAN menghadapkan wajah-Nya kepadamu dan memberi engkau damai sejahtera."
     }
@@ -158,28 +198,11 @@ window.SIBChurchPresets = {
       ]
     },
     {
-      title: "Yesus Sayang Padaku (Jesus Loves Me)",
-      artist: "Lagu Pujian Kanak-Kanak",
+      title: "Gita Sorga Bergema (Hark! The Herald Angels Sing)",
+      artist: "Lagu Pujian Natal",
       lines: [
-        { l1: "Yesus sayang padaku, Alkitab mengajarku", l2: "Walau ku kecil lemah, ku milik-Nya s'lamanya" },
-        { l1: "Yesus Tuhanku, sayang padaku", l2: "Yesus Tuhanku, firman-Nya bagiku" }
-      ]
-    },
-    {
-      title: "Aku Kecil Tapi Berharga",
-      artist: "Lagu Tema PKK 2026",
-      lines: [
-        { l1: "Aku kecil, tapi aku berharga di mata Tuhan", l2: "Diciptakan mulia dan indah seturut rupa-Nya" },
-        { l1: "Tuhan Yesus mengasihiku, Tuhan Yesus memimpinku", l2: "Aku anak Tuhan, bersinar bagi kemuliaan-Nya" }
-      ]
-    },
-    {
-      title: "Kebaikan-Mu (Goodness of God)",
-      artist: "Bethel Music / Terjemahan",
-      lines: [
-        { l1: "Kucinta Kau Tuhan, kasih-Mu tak pernah gagal", l2: "Setiap hariku berada di tangan-Mu" },
-        { l1: "Sejak kubangun pagi hingga malam hari", l2: "Kukan menyanyi tentang kebaikan-Mu" },
-        { l1: "Sepanjang hidupku Kau setia", l2: "Sepanjang hidupku Kau sungguh baik" }
+        { l1: "Gita sorga bergema, lahir Raja mulia!", l2: "Damai dan sejahtera turun dalam dunia" },
+        { l1: "Bangsa-bangsa bangkitlah dan bersoraklah serta", l2: "Permaklumkan kabar baik: Lahir Kristus T'rang ajaib!" }
       ]
     }
   ]

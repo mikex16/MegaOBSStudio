@@ -2,42 +2,48 @@
     "scripturePresets": [
         {
             "id": "sc_1",
-            "ref": "Mikha 5:1–3",
+            "ref": "Lukas 2:11",
             "version": "Alkitab TB",
-            "text": "Tetapi engkau, hai Betlehem Efrata, hai yang terkecil di antara kaum-kaum Yehuda, dari padamu akan bangkit bagi-Ku seorang yang akan memerintah Israel, yang permulaannya sudah sejak purbakala, sejak dahulu kala."
+            "text": "Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud."
         },
         {
             "id": "sc_2",
-            "ref": "Matius 19:14",
-            "version": "Alkitab TB",
-            "text": "Tetapi Yesus berkata: 'Biarkanlah anak-anak itu, janganlah menghalang-halangi mereka datang kepada-Ku; sebab orang-orang yang seperti itulah yang empunya Kerajaan Sorga.'"
-        },
-        {
-            "id": "sc_3",
             "ref": "Lukas 2:10–11",
             "version": "Alkitab TB",
             "text": "Lalu kata malaikat itu kepada mereka: 'Jangan takut, sebab sesungguhnya aku memberitakan kepadamu kesukaan besar untuk seluruh bangsa: Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud.'"
         },
         {
+            "id": "sc_3",
+            "ref": "Lukas 2:14",
+            "version": "Alkitab TB",
+            "text": "Kemuliaan bagi Allah di tempat yang mahatinggi dan damai sejahtera di bumi di antara manusia yang berkenan kepada-Nya."
+        },
+        {
             "id": "sc_4",
-            "ref": "Amsal 22:6",
-            "version": "Alkitab TB",
-            "text": "Didiklah orang muda menurut jalan yang patut baginya, maka pada masa tuanya pun ia tidak akan menyimpang dari pada jalan itu."
-        },
-        {
-            "id": "sc_5",
-            "ref": "Mazmur 139:13–14",
-            "version": "Alkitab TB",
-            "text": "Sebab Engkaulah yang membentuk buah pinggangku, menenun aku dalam kandungan ibuku. Aku bersyukur kepada-Mu oleh karena kejadianku dahsyat dan ajaib; ajaib apa yang Kaubuat, dan jiwaku benar-benar menyadarinya."
-        },
-        {
-            "id": "sc_6",
             "ref": "Yesaya 9:5",
             "version": "Alkitab TB",
             "text": "Sebab seorang anak telah lahir untuk kita, seorang putera telah diberikan untuk kita; lambang pemerintahan ada di atas bahunya, dan namanya disebutkan orang: Penasihat Ajaib, Allah yang Perkasa, Bapa yang Kekal, Raja Damai."
         },
         {
+            "id": "sc_5",
+            "ref": "Roma 15:13",
+            "version": "Alkitab TB",
+            "text": "Semoga Allah, sumber pengharapan, memenuhi kamu dengan segala sukacita dan damai sejahtera dalam iman kamu, supaya oleh kekuatan Roh Kudus kamu berlimpah-limpah dalam pengharapan."
+        },
+        {
+            "id": "sc_6",
+            "ref": "Yohanes 3:16",
+            "version": "Alkitab TB",
+            "text": "Karena begitu besar kasih Allah akan dunia ini, sehingga Ia telah mengaruniakan Anak-Nya yang tunggal, supaya setiap orang yang percaya kepada-Nya tidak binasa, melainkan beroleh hidup yang kekal."
+        },
+        {
             "id": "sc_7",
+            "ref": "2 Korintus 9:7",
+            "version": "Alkitab TB",
+            "text": "Hendaklah masing-masing memberikan menurut kerelaan hatinya, jangan dengan sedih hati atau karena paksaan, sebab Allah mengasihi orang yang memberi dengan sukacita."
+        },
+        {
+            "id": "sc_8",
             "ref": "Bilangan 6:24–26",
             "version": "Alkitab TB",
             "text": "TUHAN memberkati engkau dan melindungi engkau; TUHAN menyinari engkau dengan wajah-Nya dan memberi engkau kasih karunia; TUHAN menghadapkan wajah-Nya kepadamu dan memberi engkau damai sejahtera."
@@ -46,61 +52,101 @@
     "sermonPresets": [
         {
             "id": "sr_1",
-            "title": "Aku Kecil, Aku Berharga",
-            "speaker": "Pta. Tinggih Sulog",
-            "role": "Pengkhotbah Kebaktian Natal & Graduasi PKK",
-            "scripture": "Mikha 5:1–3",
-            "series": "Sambutan Natal & Graduasi PKK 2026"
+            "title": "Kristus Datang Membawa Pengharapan Bagi Dunia",
+            "speaker": "Rev. Stephen Rining Upai",
+            "role": "Pengkhotbah Kebaktian Natal SIB Kawasan Papar",
+            "scripture": "Lukas 2:11",
+            "series": "Kebaktian Natal SIB Kawasan Papar 2026"
         },
         {
             "id": "sr_2",
-            "title": "Ucapan & Amanat Graduasi PKK",
-            "speaker": "Welter Lainor",
-            "role": "Pengerusi PKK SIB Kawasan Papar",
-            "scripture": "Amsal 22:6",
-            "series": "Graduasi Kanak-Kanak 2026"
+            "title": "Ucapan Perasmian Kebaktian Natal 2026",
+            "speaker": "Pta. Tinggih Sulog",
+            "role": "Perasmi • Ketua Kawasan SIB Kawasan Papar",
+            "scripture": "Lukas 2:11",
+            "series": "Kebaktian Natal SIB Kawasan Papar 2026"
         },
         {
             "id": "sr_3",
-            "title": "Kanak-Kanak di Mata Yesus",
-            "speaker": "Pta. Tinggih Sulog",
-            "role": "Pengkhotbah Jemputan",
-            "scripture": "Matius 19:13–15",
-            "series": "Siri Kasih Kristus"
+            "title": "Ucapan Pengerusi Pelaksana",
+            "speaker": "Pta. Jolis Boliking",
+            "role": "Pengerusi Pelaksana Kebaktian Natal 2026",
+            "scripture": "Lukas 2:11",
+            "series": "Kebaktian Natal SIB Kawasan Papar 2026"
         },
         {
             "id": "sr_4",
-            "title": "Terang Bintang Betlehem",
-            "speaker": "Pemimpin Ibadah",
-            "role": "Pelayanan Kanak-Kanak SIB",
-            "scripture": "Lukas 2:10–14",
-            "series": "Khabar Sukacita Natal"
+            "title": "Kata Alu-aluan Pengacara Ibadah",
+            "speaker": "Dkn. Benny (MC)",
+            "role": "Pengacara Ibadah Kebaktian Natal 2026",
+            "scripture": "Lukas 2:10–11",
+            "series": "Sabtu, 5 Disember 2026 (Malam Sabtu)"
+        },
+        {
+            "id": "sr_5",
+            "title": "Doa Pembukaan",
+            "speaker": "Pst. Markus Barokh",
+            "role": "Doa Pembukaan Kebaktian Natal 2026",
+            "scripture": "Lukas 2:11",
+            "series": "Sabtu, 5 Disember 2026 (Malam Sabtu)"
+        },
+        {
+            "id": "sr_6",
+            "title": "Persembahan Pembukaan",
+            "speaker": "SIB Pekan Papar",
+            "role": "Persembahan Pembukaan Kebaktian Natal",
+            "scripture": "Lukas 2:14",
+            "series": "Kebaktian Natal SIB Kawasan Papar 2026"
+        },
+        {
+            "id": "sr_7",
+            "title": "Pungutan Persembahan Kasih",
+            "speaker": "Dkn. Mishak Roben",
+            "role": "Doa Pungutan Persembahan",
+            "scripture": "2 Korintus 9:7",
+            "series": "Kebaktian Natal SIB Kawasan Papar 2026"
+        },
+        {
+            "id": "sr_8",
+            "title": "Sesi Kesaksian & Pelayanan",
+            "speaker": "AMK & AJK Pelaksana, PMM, Para Pastor",
+            "role": "Kesaksian Kebaktian Natal SIB Kawasan Papar",
+            "scripture": "Lukas 2:11",
+            "series": "Kebaktian Natal SIB Kawasan Papar 2026"
+        },
+        {
+            "id": "sr_9",
+            "title": "Doa Penutup, Makan & Minum",
+            "speaker": "Rev. Stephen Rining Upai",
+            "role": "Pengkhotbah • Doa Penutup & Berkat",
+            "scripture": "Bilangan 6:24–26",
+            "series": "Kebaktian Natal SIB Kawasan Papar 2026"
         }
     ],
     "tickerPresets": [
         {
             "id": "tk_1",
-            "title": "Pengumuman Utama Natal & Graduasi PKK 2026",
-            "badge": "INFO NATAL & PKK",
-            "text": "Shalom! Selamat Datang ke Kebaktian Natal & Graduasi PKK SIB Kawasan Papar 2026 • Tema: \"Aku Kecil, Aku Berharga\" (Mikha 5:1–3) • Tempat: Gereja SIB Kayau • Pengkhotbah: Pta. Tinggih Sulog • Tarikh: 22 Nov 2026 (Ahad 9.30 Pagi) • Warna Baju: Biru • Pengerusi PKK: Welter Lainor • Tuhan Yesus Memberkati!"
+            "title": "Pengumuman Utama Kebaktian Natal 2026",
+            "badge": "KEBAKTIAN NATAL",
+            "text": "Shalom! Selamat Datang ke Kebaktian Natal SIB Kawasan Papar 2026 • Tema: \"Kristus Datang Membawa Pengharapan Bagi Dunia\" (Lukas 2:11) • Tarikh: 5 – 6 Disember 2026 • Tempat: Dewan Kg Marahang • Perasmi: Pta. Tinggih Sulog (Ketua Kawasan) • Pengkhotbah: Rev. Stephen Rining Upai • Tuhan Yesus Memberkati!"
         },
         {
             "id": "tk_2",
-            "title": "Ucapan Selamat Datang Jemaat",
-            "badge": "SELAMAT DATANG",
-            "text": "Shalom & Selamat Datang kepada semua Ibu Bapa, Guru-Guru Sekolah Minggu, dan Kanak-Kanak PKK SIB Kawasan Papar • Sila pastikan telefon bimbit anda berada dalam mod senyap sepanjang ibadah berlangsung."
+            "title": "Atur Cara Sabtu, 5 Disember 2026 (Malam Sabtu)",
+            "badge": "ATUR CARA 5 DIS",
+            "text": "ATUR CARA SABTU 5 DIS 2026 (MALAM SABTU): 7.00 mlm Ketibaan Jemaah, Perasmi & Pengkhotbah • 7.30 mlm Kata Alu-aluan (Dkn. Benny – MC), Doa Pembukaan (Pst. Markus Barokh), Persembahan SIB Pekan Papar, Ucapan Pengerusi Pelaksana (Pta. Jolis Boliking) & Ucapan Perasmian (Pta. Tinggih Sulog) • 8.00 mlm Pujian & Penyembahan, Khotbah (Rev. Stephen Rining Upai), Pungutan Persembahan (Doa Dkn. Mishak Roben), Kesaksian (AMK & AJK Pelaksana, PMM, Para Pastor) & Pengumuman • 10.00 mlm Doa Penutup, Makan & Minum (Rev. Stephen Rining Upai), Sesi Bergambar & Jamuan Ringan."
         },
         {
             "id": "tk_3",
-            "title": "Info Persembahan Kasih & Perpuluhan",
+            "title": "Info Pungutan Persembahan & DuitNow QR",
             "badge": "PERSEMBAHAN KASIH",
-            "text": "Anda boleh menyalurkan Persembahan Kasih & Perpuluhan melalui Public Bank: 3235424420 (SIB PEKAN PAPAR) atau imbas kod QR DuitNow yang tertera di skrin • Tuhan memberkati pemberian anda!"
+            "text": "Pungutan Persembahan (Doa: Dkn. Mishak Roben) • Anda boleh menyalurkan Persembahan Kasih & Perpuluhan melalui Public Bank: 3235424420 (SIB PEKAN PAPAR) atau imbas kod QR DuitNow yang tertera di skrin • Tuhan memberkati pemberian anda!"
         },
         {
             "id": "tk_4",
-            "title": "Tahniah Graduan PKK 2026",
-            "badge": "TAHNIAH GRADUAN",
-            "text": "Tahniah & Syabas kepada semua Graduan Pelayanan Kanak-Kanak (PKK) SIB Kawasan Papar Tahun 2026! • \"Didiklah orang muda menurut jalan yang patut baginya...\" (Amsal 22:6) • Tuhan Yesus Memberkati!"
+            "title": "Ucapan Selamat Hari Natal 2026",
+            "badge": "SELAMAT NATAL",
+            "text": "Selamat Menyambut Hari Natal 2026 kepada semua jemaat SIB Kawasan Papar! \"Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud.\" (Lukas 2:11) • Sesi Bergambar & Jamuan Ringan pada jam 10.00 malam • Tuhan Yesus Memberkati!"
         }
     ]
 }

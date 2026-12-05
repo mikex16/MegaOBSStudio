@@ -1248,7 +1248,7 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
             <span>2. CHURCH HUD & LOWER-THIRDS</span>
           </div>
           <div style="display:flex; gap:3px;">
-            <button class="btn btn-gold btn-xs" onclick="pushQuickNatalPreset()" title="Load & Push Natal & Graduasi PKK 2026 Preset">⚡ NATAL PRESET</button>
+            <button class="btn btn-gold btn-xs" onclick="pushQuickNatalPreset()" title="Load & Push Kebaktian Natal SIB Kawasan Papar 2026 Preset (5–6 Dis 2026)">⚡ NATAL 2026</button>
             <a href="hud.php" target="_blank" class="btn btn-xs" title="Open 1080p Church HUD in New Tab">↗ HUD</a>
           </div>
         </div>
@@ -1388,7 +1388,7 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
                 <div class="grid-2">
                   <div class="field-group">
                     <label class="field-label">Reference</label>
-                    <input type="text" id="hudScriptureRef" class="input-compact" value="Mikha 5:1–3">
+                    <input type="text" id="hudScriptureRef" class="input-compact" value="Lukas 2:11">
                   </div>
                   <div class="field-group">
                     <label class="field-label">Version</label>
@@ -1397,7 +1397,7 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
                 </div>
                 <div class="field-group">
                   <label class="field-label">Verse Text (Ayat Firman)</label>
-                  <textarea id="hudScriptureText" class="textarea-compact" rows="3">Tetapi engkau, hai Betlehem Efrata, hai yang terkecil di antara kaum-kaum Yehuda, dari padamu akan bangkit bagi-Ku seorang yang akan memerintah Israel, yang permulaannya sudah sejak purbakala, sejak dahulu kala.</textarea>
+                  <textarea id="hudScriptureText" class="textarea-compact" rows="3">Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud.</textarea>
                 </div>
 
                 <!-- Verse Phone Readability: Text Size, Font Family & Style Controls -->
@@ -1457,25 +1457,25 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
                 </div>
                 <div class="field-group">
                   <label class="field-label">Sermon Title (Tajuk Khutbah)</label>
-                  <input type="text" id="hudSermonTitle" class="input-compact" value="Aku Kecil, Aku Berharga">
+                  <input type="text" id="hudSermonTitle" class="input-compact" value="Kristus Datang Membawa Pengharapan Bagi Dunia">
                 </div>
                 <div class="grid-2">
                   <div class="field-group">
                     <label class="field-label">Speaker Name</label>
-                    <input type="text" id="hudSpeakerName" class="input-compact" value="Pta. Tinggih Sulog">
+                    <input type="text" id="hudSpeakerName" class="input-compact" value="Rev. Stephen Rining Upai">
                   </div>
                   <div class="field-group">
                     <label class="field-label">Scripture Ref</label>
-                    <input type="text" id="hudSermonScripture" class="input-compact" value="Mikha 5:1–3">
+                    <input type="text" id="hudSermonScripture" class="input-compact" value="Lukas 2:11">
                   </div>
                 </div>
                 <div class="field-group">
                   <label class="field-label">Speaker Role / Title</label>
-                  <input type="text" id="hudSpeakerRole" class="input-compact" value="Pengkhotbah Kebaktian Natal & Graduasi PKK">
+                  <input type="text" id="hudSpeakerRole" class="input-compact" value="Pengkhotbah Kebaktian Natal SIB Kawasan Papar">
                 </div>
                 <div class="field-group">
                   <label class="field-label">Event / Series Subtitle</label>
-                  <input type="text" id="hudSermonSeries" class="input-compact" value="Sambutan Natal & Graduasi PKK SIB Kawasan Papar 2026">
+                  <input type="text" id="hudSermonSeries" class="input-compact" value="Kebaktian Natal SIB Kawasan Papar 2026">
                 </div>
 
                 <!-- Sermon / Speaker Lower-Third Size, Position (Lower-Second) & Style Controls -->
@@ -1578,13 +1578,13 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
                 <div class="field-group">
                   <label class="field-label">Ticker Badge Title</label>
                   <div style="display:flex; gap:4px;">
-                    <input type="text" id="hudTickerBadge" class="input-compact" value="INFO NATAL & PKK">
+                    <input type="text" id="hudTickerBadge" class="input-compact" value="KEBAKTIAN NATAL">
                     <button class="btn btn-sm" onclick="pushHudTickerBadge()">Set Badge</button>
                   </div>
                 </div>
                 <div class="field-group">
                   <label class="field-label">Marquee Running Announcement Text</label>
-                  <textarea id="hudTickerText" class="textarea-compact" rows="3">Shalom! Selamat Datang ke Kebaktian Natal & Graduasi PKK SIB Kawasan Papar 2026 • Tema: "Aku Kecil, Aku Berharga" (Mikha 5:1–3) • Tempat: Gereja SIB Kayau • Pengkhotbah: Pta. Tinggih Sulog • Tarikh: 22 Nov 2026 (Ahad 9.30 Pagi) • Warna Baju: Biru • Pengerusi PKK: Welter Lainor • Tuhan Yesus Memberkati!</textarea>
+                  <textarea id="hudTickerText" class="textarea-compact" rows="3">Shalom! Selamat Datang ke Kebaktian Natal SIB Kawasan Papar 2026 • Tema: "Kristus Datang Membawa Pengharapan Bagi Dunia" (Lukas 2:11) • Tarikh: 5 – 6 Disember 2026 • Tempat: Dewan Kg Marahang • Perasmi: Pta. Tinggih Sulog (Ketua Kawasan) • Pengkhotbah: Rev. Stephen Rining Upai • Tuhan Yesus Memberkati!</textarea>
                 </div>
                 <div style="display:flex; gap:4px;">
                   <button class="btn btn-gold" style="flex:1;" onclick="pushHudTickerText(true)">⚡ Push & Show Ticker</button>
@@ -1664,18 +1664,18 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
                 <div class="grid-2">
                   <div class="field-group">
                     <label class="field-label">Tajuk Utama Gereja (Church Name)</label>
-                    <input type="text" id="hudChurchName" class="input-compact" value="SIB KAWASAN PAPAR 2026">
+                    <input type="text" id="hudChurchName" class="input-compact" value="SIB KAWASAN PAPAR">
                   </div>
                   <div class="field-group">
                     <label class="field-label">Sub-Tajuk / Tempat &amp; Tarikh</label>
-                    <input type="text" id="hudServiceSubtitle" class="input-compact" value="GEREJA SIB KAYAU • 22 NOV 2026">
+                    <input type="text" id="hudServiceSubtitle" class="input-compact" value="DEWAN KG MARAHANG • 5 – 6 DIS 2026">
                   </div>
                 </div>
 
                 <div class="grid-2">
                   <div class="field-group">
                     <label class="field-label">Lencana Tengah (Event Badge)</label>
-                    <input type="text" id="hudServiceTitle" class="input-compact" value="KEBAKTIAN NATAL & GRADUASI PKK">
+                    <input type="text" id="hudServiceTitle" class="input-compact" value="KEBAKTIAN NATAL 2026">
                   </div>
                   <div class="field-group">
                     <label class="field-label">Teks Lencana LIVE (LIVE Badge)</label>
@@ -4485,22 +4485,22 @@ function centerQrSpotlight() {
 
 function pushQuickNatalPreset() {
   const payload = {
-    churchName: "SIB KAWASAN PAPAR 2026",
-    serviceTitle: "KEBAKTIAN NATAL & GRADUASI PKK",
-    serviceSubtitle: "SAMBUTAN NATAL & GRADUASI KANAK-KANAK 2026",
-    churchMotto: "Aku Kecil, Aku Berharga (Mikha 5:1–3)",
-    landingTitle: "KEBAKTIAN NATAL & GRADUASI PKK",
-    landingSubtitle: "AKU KECIL, AKU BERHARGA • GEREJA SIB KAYAU",
-    sermonTitle: "Aku Kecil, Aku Berharga",
-    sermonSeries: "Sambutan Natal & Graduasi PKK SIB Kawasan Papar 2026",
-    speakerName: "Pta. Tinggih Sulog",
-    speakerRole: "Pengkhotbah Kebaktian Natal & Graduasi PKK",
-    sermonScripture: "Mikha 5:1–3",
-    scriptureRef: "Mikha 5:1–3",
+    churchName: "SIB KAWASAN PAPAR",
+    serviceTitle: "KEBAKTIAN NATAL 2026",
+    serviceSubtitle: "DEWAN KG MARAHANG • 5 – 6 DIS 2026",
+    churchMotto: "Tema: Kristus Datang Membawa Pengharapan Bagi Dunia (Lukas 2:11)",
+    landingTitle: "KEBAKTIAN NATAL 2026",
+    landingSubtitle: "\"KRISTUS DATANG MEMBAWA PENGHARAPAN BAGI DUNIA\" • DEWAN KG MARAHANG",
+    sermonTitle: "Kristus Datang Membawa Pengharapan Bagi Dunia",
+    sermonSeries: "Kebaktian Natal SIB Kawasan Papar 2026",
+    speakerName: "Rev. Stephen Rining Upai",
+    speakerRole: "Pengkhotbah Kebaktian Natal SIB Kawasan Papar",
+    sermonScripture: "Lukas 2:11",
+    scriptureRef: "Lukas 2:11",
     scriptureVersion: "Alkitab TB",
-    scriptureText: "Tetapi engkau, hai Betlehem Efrata, hai yang terkecil di antara kaum-kaum Yehuda, dari padamu akan bangkit bagi-Ku seorang yang akan memerintah Israel, yang permulaannya sudah sejak purbakala, sejak dahulu kala.",
-    tickerText: "Shalom! Selamat Datang ke Kebaktian Natal & Graduasi PKK SIB Kawasan Papar 2026 • Tema: 'Aku Kecil, Aku Berharga' (Mikha 5:1–3) • Tempat: Gereja SIB Kayau • Pengkhotbah: Pta. Tinggih Sulog • Tarikh: 22 Nov 2026 (Ahad 9.30 Pagi) • Warna Baju: Biru • Pengerusi PKK: Welter Lainor • Tuhan Yesus Memberkati!",
-    tickerBadge: "INFO NATAL & PKK",
+    scriptureText: "Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud.",
+    tickerText: "Shalom! Selamat Datang ke Kebaktian Natal SIB Kawasan Papar 2026 • Tema: \"Kristus Datang Membawa Pengharapan Bagi Dunia\" (Lukas 2:11) • Tarikh: 5 – 6 Disember 2026 • Tempat: Dewan Kg Marahang • Perasmi: Pta. Tinggih Sulog (Ketua Kawasan) • Pengkhotbah: Rev. Stephen Rining Upai • Tuhan Yesus Memberkati!",
+    tickerBadge: "KEBAKTIAN NATAL",
     theme: "natal-blue",
     givingBank: "Public Bank",
     givingAccount: "3235424420",
@@ -4508,6 +4508,9 @@ function pushQuickNatalPreset() {
     givingRef: "Persembahan / Perpuluhan"
   };
 
+  document.getElementById('hudChurchName').value = payload.churchName;
+  document.getElementById('hudServiceTitle').value = payload.serviceTitle;
+  document.getElementById('hudServiceSubtitle').value = payload.serviceSubtitle;
   document.getElementById('hudSermonTitle').value = payload.sermonTitle;
   document.getElementById('hudSermonSeries').value = payload.sermonSeries;
   document.getElementById('hudSpeakerName').value = payload.speakerName;
@@ -4521,7 +4524,7 @@ function pushQuickNatalPreset() {
 
   sendHudCommand({ action: 'UPDATE_BULK', payload });
   sendHudCommand({ action: 'SET_THEME', theme: 'natal-blue' });
-  showToast('Natal & Graduasi PKK 2026 Preset Pushed Live!', '#f5c242');
+  showToast('Kebaktian Natal SIB Kawasan Papar 2026 Preset Pushed Live!', '#f5c242');
 }
 
 let loadedHudPresets = {
