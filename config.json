@@ -1,7 +1,7 @@
 {
-    "host": "192.168.0.13",
+    "host": "127.0.0.1",
     "port": 4455,
-    "password": "tfe73rv1jpVWKqVF",
+    "password": "8p6KZdRdVvOI5JFL",
     "previewFps": 8,
     "previewWidth": 960,
     "previewFormat": "jpg",
