@@ -22,6 +22,7 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OBS Overlay & Easyslides Multicast Studio</title>
+  <link rel="icon" type="image/png" href="./assets/logo-sib.png">
   <style>
     :root {
       --bg-body: #0f172a;
@@ -251,11 +252,11 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
 
   <header class="topbar">
     <div class="brand">
-      <span>ðŸ“º Easyslides Multicast â†’ OBS Overlay Studio</span>
+      <span>📺 Easyslides Multicast → OBS Overlay Studio</span>
     </div>
     <div style="display:flex; gap:10px;">
-      <a href="index.php" class="btn">â¬… Back to Song & Lyric Editor</a>
-      <a href="obs.php" target="_blank" class="btn btn-accent">â†— Open OBS Overlay Tab</a>
+      <a href="index.php" class="btn">⬅️ Back to Song & Lyric Editor</a>
+      <a href="obs.php" target="_blank" class="btn btn-accent">↗ Open OBS Overlay Tab</a>
     </div>
   </header>
 
@@ -285,7 +286,7 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
         </div>
 
         <div id="connDetailText" style="font-size:12px; color:var(--text-muted);">
-          In Easyslides, go to the <strong>Multicast</strong> tab â†’ click <strong>Start Multicast</strong> (default Port <code>9701</code>).
+          In Easyslides, go to the <strong>Multicast</strong> tab → click <strong>Start Multicast</strong> (default Port <code>9701</code>).
         </div>
 
         <div class="grid-2">
@@ -314,8 +315,8 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
         </div>
 
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-success" style="flex:1;" onclick="saveAndStartDaemon()">ðŸ”Œ Connect & Start Listener</button>
-          <button class="btn btn-danger" onclick="stopDaemon()">â¹ Stop</button>
+          <button class="btn btn-success" style="flex:1;" onclick="saveAndStartDaemon()">🔌 Connect & Start Listener</button>
+          <button class="btn btn-danger" onclick="stopDaemon()">⏹ Stop</button>
         </div>
       </div>
 
@@ -329,9 +330,15 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
           <div class="field">
             <label>Overlay Theme</label>
             <select id="cfgTheme" onchange="saveVisualConfig()">
-              <option value="glass">Frosted Glass Lower-Third</option>
-              <option value="cinema">Cinema Outline (No Box)</option>
-              <option value="gradient">Worship Full-Width Gradient</option>
+              <option value="cinema">Cinema Outline (Transparent)</option>
+              <option value="neon-worship">Neon Glow (Transparent)</option>
+              <option value="karaoke-bold">ALL CAPS Bold (Transparent)</option>
+              <option value="sacred-serif">Sacred Serif (Transparent)</option>
+              <option value="minimal-bar">Accent Left Bar (Transparent)</option>
+              <option value="gradient">Worship Gradient (Transparent Fade)</option>
+              <option value="glass">Glass Card (Adjustable Opacity)</option>
+              <option value="royal-gold">Royal Gold Banner (Card)</option>
+              <option value="modern-pill">Modern Pill Capsule (Card)</option>
               <option value="stage">Stage Monitor (Full Screen)</option>
             </select>
           </div>
@@ -345,13 +352,26 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
           </div>
         </div>
 
+        <div class="field">
+          <label>Text Font Family</label>
+          <select id="cfgFontFamily" onchange="saveVisualConfig()">
+            <option value="sans">Modern Sans (Plus Jakarta Sans)</option>
+            <option value="outfit">Broadcast Bold (Outfit)</option>
+            <option value="inter">Clean Sans (Inter / Segoe UI)</option>
+            <option value="serif">Sacred Cinzel (Classic Hymnal)</option>
+            <option value="georgia">Classic Serif (Georgia)</option>
+            <option value="mono">Stage Mono (JetBrains Mono)</option>
+            <option value="arial-black">Heavy Impact (Arial Black)</option>
+          </select>
+        </div>
+
         <div class="grid-2">
           <div class="field">
             <label>Font Size (px)</label>
             <input type="number" id="cfgFontSize" value="42" min="20" max="90" onchange="saveVisualConfig()">
           </div>
           <div class="field">
-            <label>Box Opacity (0.0 â€“ 1.0)</label>
+            <label>Box Opacity (0.0 – 1.0)</label>
             <input type="number" id="cfgBgOpacity" value="0.78" step="0.05" min="0" max="1" onchange="saveVisualConfig()">
           </div>
         </div>
@@ -359,11 +379,17 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
         <div class="grid-2">
           <div class="field">
             <label>Text Color</label>
-            <input type="text" id="cfgTextColor" value="#ffffff" onchange="saveVisualConfig()">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="color" id="cfgTextColorPicker" value="#ffffff" style="width:38px; height:34px; padding:2px; background:var(--bg-input); border:1px solid var(--border); border-radius:6px; cursor:pointer;" oninput="document.getElementById('cfgTextColor').value=this.value; saveVisualConfig();">
+              <input type="text" id="cfgTextColor" value="#ffffff" style="flex:1;" onchange="document.getElementById('cfgTextColorPicker').value=this.value; saveVisualConfig();">
+            </div>
           </div>
           <div class="field">
             <label>Accent Bar / Badge Color</label>
-            <input type="text" id="cfgAccentColor" value="#f97316" onchange="saveVisualConfig()">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="color" id="cfgAccentColorPicker" value="#f97316" style="width:38px; height:34px; padding:2px; background:var(--bg-input); border:1px solid var(--border); border-radius:6px; cursor:pointer;" oninput="document.getElementById('cfgAccentColor').value=this.value; saveVisualConfig();">
+              <input type="text" id="cfgAccentColor" value="#f97316" style="flex:1;" onchange="document.getElementById('cfgAccentColorPicker').value=this.value; saveVisualConfig();">
+            </div>
           </div>
         </div>
 
@@ -384,7 +410,7 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
 
       <div class="card">
         <div class="card-title">
-          <span>ðŸ–¥ Live 1920Ã—1080 OBS Overlay Preview</span>
+          <span>🖥️ Live 1920×1080 OBS Overlay Preview</span>
           <div style="display:flex; align-items:center; gap:8px;">
             <select id="previewSizeSelect" onchange="setPreviewSize(this.value)" style="padding:4px 8px; font-size:12px;">
               <option value="420">Small (420px)</option>
@@ -392,8 +418,8 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
               <option value="680">Large (680px)</option>
               <option value="100%">Full Width</option>
             </select>
-            <button class="btn btn-sm" id="btnBlack" onclick="toggleBlack()">â¬› Black Screen</button>
-            <button class="btn btn-sm" id="btnClear" onclick="toggleClear()">ðŸ§¹ Clear Lyrics</button>
+            <button class="btn btn-sm" id="btnBlack" onclick="toggleBlack()">⬛ Black Screen</button>
+            <button class="btn btn-sm" id="btnClear" onclick="toggleClear()">🧹 Clear Lyrics</button>
           </div>
         </div>
 
@@ -405,20 +431,20 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
       <!-- Direct Web Slide Controller (Test or run live from MasterLyricDB.db!) -->
       <div class="card" style="flex:1;">
         <div class="card-title">
-          <span>ðŸŽ› Live Slide Controller (Multicast + Direct DB Projection)</span>
+          <span>🎛️ Live Slide Controller (Multicast + Direct DB Projection)</span>
           <span id="activeSongLabel" style="font-size:12px; color:var(--accent); font-weight:600;"></span>
         </div>
 
         <div style="display:flex; gap:8px;">
           <input type="text" id="quickSongSearch" placeholder="Search any song in MasterLyricDB.db to project directly to OBS..." style="flex:1;" oninput="searchQuickSong()">
           <select id="quickSongResults" style="flex:1.2;" onchange="loadQuickSong()">
-            <option value="">â€” Select a song to test/project â€”</option>
+            <option value="">— Select a song to test/project —</option>
           </select>
         </div>
 
         <div class="slide-btn-grid" id="slideButtonsGrid">
           <div style="color:var(--text-muted); font-size:13px; padding:12px;">
-            When Easyslides Multicast is connected, slides appear here automaticallyâ€”or search a song above to project slides directly from the browser!
+            When Easyslides Multicast is connected, slides appear here automatically—or search a song above to project slides directly from the browser!
           </div>
         </div>
       </div>
@@ -501,6 +527,9 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
       document.getElementById('cfgBgOpacity').value = currentConfig.bg_opacity ?? 0.78;
       document.getElementById('cfgTextColor').value = currentConfig.text_color || '#ffffff';
       document.getElementById('cfgAccentColor').value = currentConfig.accent_color || '#f97316';
+      document.getElementById('cfgFontFamily').value = currentConfig.font_family || 'sans';
+      document.getElementById('cfgTextColorPicker').value = currentConfig.text_color || '#ffffff';
+      document.getElementById('cfgAccentColorPicker').value = currentConfig.accent_color || '#f97316';
       document.getElementById('cfgShowSection').checked = !!currentConfig.show_section;
       document.getElementById('cfgShowTitle').checked = !!currentConfig.show_title;
       updateUiFromState(res.state);
@@ -513,6 +542,7 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
         service_type: Number(document.getElementById('cfgServiceType').value),
         password: document.getElementById('cfgPassword').value,
         theme: document.getElementById('cfgTheme').value,
+        font_family: document.getElementById('cfgFontFamily').value,
         position: document.getElementById('cfgPosition').value,
         font_size: Number(document.getElementById('cfgFontSize').value),
         bg_opacity: Number(document.getElementById('cfgBgOpacity').value),
@@ -597,7 +627,7 @@ $obsUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'h
 
         if (!res.ok) return;
         const sel = document.getElementById('quickSongResults');
-        sel.innerHTML = `<option value="">â€” Select song (${res.total} matches) â€”</option>` +
+        sel.innerHTML = `<option value="">— Select song (${res.total} matches) —</option>` +
           res.items.map(it => `<option value="${it.rowid}">${escapeHtml(it.title1)}</option>`).join('');
       }, 200);
     }

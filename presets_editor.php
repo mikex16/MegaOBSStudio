@@ -22,7 +22,8 @@ if (!in_array($initialTab, ['scripture', 'sermon', 'ticker'], true)) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Church HUD Presets Studio â€” Verse, Sermon & Ticker Editor</title>
+  <title>Church HUD Presets Studio — Verse, Sermon & Ticker Editor</title>
+  <link rel="icon" type="image/png" href="./assets/logo-sib.png">
   <style>
     :root {
       --bg-body: #0b111e;
@@ -317,19 +318,19 @@ if (!in_array($initialTab, ['scripture', 'sermon', 'ticker'], true)) {
 
   <header class="topbar">
     <div class="brand">
-      <span>ðŸ“‹ Church HUD Presets Studio</span>
+      <span>📋 Church HUD Presets Studio</span>
     </div>
 
     <div class="cat-tabs">
-      <button class="cat-tab-btn" id="tabBtn-scripture" onclick="switchCategory('scripture')">ðŸ“œ Verse (Scripture) Presets</button>
-      <button class="cat-tab-btn" id="tabBtn-sermon" onclick="switchCategory('sermon')">ðŸŽ¤ Sermon & Speaker Presets</button>
-      <button class="cat-tab-btn" id="tabBtn-ticker" onclick="switchCategory('ticker')">ðŸ“¢ Marquee Ticker Presets</button>
+      <button class="cat-tab-btn" id="tabBtn-scripture" onclick="switchCategory('scripture')">📜 Verse (Scripture) Presets</button>
+      <button class="cat-tab-btn" id="tabBtn-sermon" onclick="switchCategory('sermon')">🎤 Sermon & Speaker Presets</button>
+      <button class="cat-tab-btn" id="tabBtn-ticker" onclick="switchCategory('ticker')">📢 Marquee Ticker Presets</button>
     </div>
 
     <div style="display:flex; align-items:center; gap:8px;">
       <button class="btn btn-gold" onclick="newPresetForm()">+ New Preset</button>
-      <a href="presets_editor.php" target="_blank" class="btn btn-sm" id="openNewTabLink" title="Open Preset Studio in a separate browser tab">â†— Open in New Tab</a>
-      <a href="index.php" class="btn btn-sm" id="backConsoleLink">â¬… Back to Console</a>
+      <a href="presets_editor.php" target="_blank" class="btn btn-sm" id="openNewTabLink" title="Open Preset Studio in a separate browser tab">↗ Open in New Tab</a>
+      <a href="index.php" class="btn btn-sm" id="backConsoleLink">⬅️ Back to Console</a>
     </div>
   </header>
 
@@ -337,14 +338,14 @@ if (!in_array($initialTab, ['scripture', 'sermon', 'ticker'], true)) {
     <!-- Left Sidebar: Preset List -->
     <aside class="sidebar">
       <div class="sidebar-header">
-        <input type="search" id="searchInput" placeholder="ðŸ” Search presets in this category..." oninput="renderPresetList()">
+        <input type="search" id="searchInput" placeholder="🔍 Search presets in this category..." oninput="renderPresetList()">
       </div>
 
       <div class="preset-list" id="presetList"></div>
 
       <div class="sidebar-footer">
         <span id="presetCountLabel">0 presets</span>
-        <button class="btn btn-sm" onclick="restoreDefaultPresets()" title="Restore default Natal & PKK presets">â†º Reset Defaults</button>
+        <button class="btn btn-sm" onclick="restoreDefaultPresets()" title="Restore default Natal & PKK presets">↺ Reset Defaults</button>
       </div>
     </aside>
 
@@ -357,9 +358,9 @@ if (!in_array($initialTab, ['scripture', 'sermon', 'ticker'], true)) {
             <span id="editorSubHeading" style="font-size:12px; color:var(--text-muted);">Changes are saved immediately to local standalone storage.</span>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-gold" onclick="pushCurrentPresetLive()" title="Push this preset immediately to the Live OBS Church HUD!">âš¡ Push Live to HUD</button>
-            <button class="btn btn-danger" id="btnDeletePreset" onclick="deleteCurrentPreset()">ðŸ—‘ Delete</button>
-            <button class="btn btn-success" onclick="saveCurrentPreset()">ðŸ’¾ Save Preset (Ctrl+S)</button>
+            <button class="btn btn-gold" onclick="pushCurrentPresetLive()" title="Push this preset immediately to the Live OBS Church HUD!">⚡ Push Live to HUD</button>
+            <button class="btn btn-danger" id="btnDeletePreset" onclick="deleteCurrentPreset()">🗑️ Delete</button>
+            <button class="btn btn-success" onclick="saveCurrentPreset()">💾 Save Preset (Ctrl+S)</button>
           </div>
         </div>
 
@@ -369,8 +370,8 @@ if (!in_array($initialTab, ['scripture', 'sermon', 'ticker'], true)) {
         <div id="form-scripture" style="display:none; flex-direction:column; gap:14px;">
           <div class="grid-2">
             <div class="field">
-              <label>Bible Reference (e.g. Mikha 5:1â€“3) *</label>
-              <input type="text" id="scRef" placeholder="e.g. Mikha 5:1â€“3" oninput="updateLivePreview()">
+              <label>Bible Reference (e.g. Lukas 2:11) *</label>
+              <input type="text" id="scRef" placeholder="e.g. Lukas 2:11" oninput="updateLivePreview()">
             </div>
             <div class="field">
               <label>Bible Version (e.g. Alkitab TB)</label>
@@ -387,26 +388,26 @@ if (!in_array($initialTab, ['scripture', 'sermon', 'ticker'], true)) {
         <div id="form-sermon" style="display:none; flex-direction:column; gap:14px;">
           <div class="field">
             <label>Sermon Title (Tajuk Khutbah) *</label>
-            <input type="text" id="srTitle" placeholder="e.g. Aku Kecil, Aku Berharga" oninput="updateLivePreview()">
+            <input type="text" id="srTitle" placeholder="e.g. Kristus Datang Membawa Pengharapan Bagi Dunia" oninput="updateLivePreview()">
           </div>
           <div class="grid-2">
             <div class="field">
               <label>Speaker Name (Pengkhotbah) *</label>
-              <input type="text" id="srSpeaker" placeholder="e.g. Pta. Tinggih Sulog" oninput="updateLivePreview()">
+              <input type="text" id="srSpeaker" placeholder="e.g. Rev Stephen Rining Upai" oninput="updateLivePreview()">
             </div>
             <div class="field">
               <label>Scripture Reference (Petikan Firman)</label>
-              <input type="text" id="srScripture" placeholder="e.g. Mikha 5:1â€“3" oninput="updateLivePreview()">
+              <input type="text" id="srScripture" placeholder="e.g. Lukas 2:11" oninput="updateLivePreview()">
             </div>
           </div>
           <div class="grid-2">
             <div class="field">
               <label>Speaker Role / Title</label>
-              <input type="text" id="srRole" placeholder="e.g. Pengkhotbah Kebaktian Natal & Graduasi PKK" oninput="updateLivePreview()">
+              <input type="text" id="srRole" placeholder="e.g. Pengkhotbah • Kebaktian Natal SIB Kawasan Papar" oninput="updateLivePreview()">
             </div>
             <div class="field">
               <label>Sermon Series / Event Subtitle</label>
-              <input type="text" id="srSeries" placeholder="e.g. Sambutan Natal & Graduasi PKK 2026" oninput="updateLivePreview()">
+              <input type="text" id="srSeries" placeholder="e.g. Sambutan Hari Natal Peringkat SIB Kawasan Papar 2026" oninput="updateLivePreview()">
             </div>
           </div>
         </div>
@@ -420,18 +421,18 @@ if (!in_array($initialTab, ['scripture', 'sermon', 'ticker'], true)) {
             </div>
             <div class="field">
               <label>Ticker Left Badge Label *</label>
-              <input type="text" id="tkBadge" placeholder="e.g. INFO NATAL & PKK" oninput="updateLivePreview()">
+              <input type="text" id="tkBadge" placeholder="e.g. INFO NATAL 2026" oninput="updateLivePreview()">
             </div>
           </div>
           <div class="field">
             <label>Running Marquee Announcement Text *</label>
-            <textarea id="tkText" rows="5" placeholder="Use â€¢ to separate announcement items..." oninput="updateLivePreview()"></textarea>
+            <textarea id="tkText" rows="5" placeholder="Use • to separate announcement items..." oninput="updateLivePreview()"></textarea>
           </div>
         </div>
 
         <!-- Live Visual Preview Card -->
         <div class="field" style="margin-top:6px;">
-          <label>ðŸ–¥ Lower-Third HUD Preview</label>
+          <label>🖥️ Lower-Third HUD Preview</label>
           <div class="preview-banner" id="livePreviewBox"></div>
         </div>
       </div>
@@ -534,7 +535,7 @@ if (!in_array($initialTab, ['scripture', 'sermon', 'ticker'], true)) {
         } else if (currentCategory === 'sermon') {
           title = it.title || 'Untitled Sermon';
           badge = it.scripture || 'Firman';
-          sub = `${it.speaker || ''} â€¢ ${it.role || ''}`;
+          sub = `${it.speaker || ''} • ${it.role || ''}`;
         } else {
           title = it.title || it.badge || 'Ticker Preset';
           badge = it.badge || 'INFO';
@@ -636,16 +637,16 @@ if (!in_array($initialTab, ['scripture', 'sermon', 'ticker'], true)) {
       if (currentCategory === 'scripture') {
         box.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span style="background:var(--gold); color:#070b14; font-weight:800; font-size:11px; padding:3px 10px; border-radius:4px; text-transform:uppercase;">${escapeHtml(it.ref || 'MIKHA 5:1â€“3')}</span>
+            <span style="background:var(--gold); color:#070b14; font-weight:800; font-size:11px; padding:3px 10px; border-radius:4px; text-transform:uppercase;">${escapeHtml(it.ref || 'LUKAS 2:11')}</span>
             <span style="color:var(--gold); font-size:11px; font-weight:700;">${escapeHtml(it.version || 'ALKITAB TB')}</span>
           </div>
           <div style="font-size:15px; font-style:italic; line-height:1.5; color:#fff;">"${escapeHtml(it.text || 'Verse text preview will appear here...')}"</div>
         `;
       } else if (currentCategory === 'sermon') {
         box.innerHTML = `
-          <div style="font-size:11px; color:var(--gold); font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-bottom:4px;">${escapeHtml(it.series || 'SERMON SERIES')} â€¢ ${escapeHtml(it.scripture || 'SCRIPTURE')}</div>
+          <div style="font-size:11px; color:var(--gold); font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-bottom:4px;">${escapeHtml(it.series || 'SERMON SERIES')} • ${escapeHtml(it.scripture || 'SCRIPTURE')}</div>
           <div style="font-size:19px; font-weight:800; color:#fff; margin-bottom:6px;">"${escapeHtml(it.title || 'Sermon Title')}"</div>
-          <div style="font-size:13px; color:#cbd5e1;"><strong>${escapeHtml(it.speaker || 'Speaker Name')}</strong> â€” <span style="color:var(--gold);">${escapeHtml(it.role || 'Role')}</span></div>
+          <div style="font-size:13px; color:#cbd5e1;"><strong>${escapeHtml(it.speaker || 'Speaker Name')}</strong> — <span style="color:var(--gold);">${escapeHtml(it.role || 'Role')}</span></div>
         `;
       } else {
         box.innerHTML = `

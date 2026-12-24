@@ -60,7 +60,18 @@ if (!defined('EASYSLIDES_SETTINGS_DB')) {
     define('EASYSLIDES_SETTINGS_DB', EASYSLIDES_DATA_DIR . '/data/DatabasesAdmin.db');
 }
 if (!defined('DEFAULT_DB_FILE')) {
-    define('DEFAULT_DB_FILE', 'MasterLyricDB.db');
+    $preferredDb = 'MasterLyricDB.db';
+    $appSettingsPath = EASYSLIDES_DATA_DIR . '/data/app_settings.json';
+    if (file_exists($appSettingsPath)) {
+        $appCfg = json_decode((string)@file_get_contents($appSettingsPath), true);
+        if (is_array($appCfg) && !empty($appCfg['defaultDbFile'])) {
+            $candDb = basename((string)$appCfg['defaultDbFile']);
+            if ($candDb !== '' && file_exists(EASYSLIDES_DB_DIR . '/' . $candDb)) {
+                $preferredDb = $candDb;
+            }
+        }
+    }
+    define('DEFAULT_DB_FILE', $preferredDb);
 }
 
 // Default Easyslides formatdata matching Hari Malaysia 2025.db

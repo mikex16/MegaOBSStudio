@@ -24,6 +24,21 @@ $obsWsConfig = ObsConfig::load();
 $dbs = getAvailableDatabases();
 $defaultDb = DEFAULT_DB_FILE;
 
+$appSettingsFile = __DIR__ . '/data/app_settings.json';
+$appSettings = [
+    'defaultDbFile'       => $defaultDb,
+    'autoConnectObs'      => true,
+    'autoStartMulticast'  => false,
+    'defaultCountdownSec' => 300,
+    'uiLang'              => 'both',
+];
+if (file_exists($appSettingsFile)) {
+    $loadedApp = json_decode((string)@file_get_contents($appSettingsFile), true);
+    if (is_array($loadedApp)) {
+        $appSettings = array_merge($appSettings, $loadedApp);
+    }
+}
+
 $scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
 $hostHeader = $_SERVER['HTTP_HOST'] ?? 'localhost';
 $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/megaOBS/index.php')), '/');
@@ -35,9 +50,11 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>MEGA OBS STUDIO — Unified One-Screen Broadcast, Church HUD & Easyslides Lyric Deck</title>
+<link rel="icon" type="image/png" href="./assets/logo-sib.png">
 <script src="./js/presets.js"></script>
 <style>
   :root {
+    color-scheme: dark;
     --bg-root: #070b14;
     --bg-panel: #0f1626;
     --bg-panel-alt: #151f33;
@@ -286,6 +303,72 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
     border-color: #60a5fa;
     color: #93c5fd;
   }
+  .btn.btn-override-active {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    border-color: #fde047;
+    color: #090d16;
+    font-weight: 800;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+  }
+  .color-chip-input {
+    width: 24px;
+    height: 22px;
+    padding: 1px;
+    border-radius: 4px;
+    border: 1px solid var(--border-bright);
+    background: var(--bg-input);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .lyric-search-dropdown {
+    background: #0d1526;
+    border: 1px solid var(--orange);
+    border-radius: 5px;
+    max-height: 185px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+  }
+  .lyric-search-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 7px;
+    background: rgba(249, 115, 22, 0.14);
+    border-bottom: 1px solid var(--border);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #fdba74;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .lyric-search-item {
+    padding: 5px 8px;
+    border-bottom: 1px solid rgba(34, 48, 74, 0.65);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .lyric-search-item:hover {
+    background: rgba(249, 115, 22, 0.18);
+  }
+  .lyric-search-item-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lyric-search-item-sub {
+    font-size: 9px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+  }
 
   .select-compact, .input-compact, .textarea-compact {
     background: var(--bg-input);
@@ -297,6 +380,11 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
     font-family: inherit;
     outline: none;
     width: 100%;
+    color-scheme: dark;
+  }
+  select option, .select-compact option {
+    background: #0f1626;
+    color: #f1f5f9;
   }
   .select-compact:focus, .input-compact:focus, .textarea-compact:focus {
     border-color: var(--gold);
@@ -342,8 +430,27 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 5px;
     flex-shrink: 0;
+  }
+
+  .panel-header.panel-header-stacked {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .panel-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .panel-header-actions > .btn {
+    flex: 1 1 auto;
   }
 
   .panel-title {
@@ -355,7 +462,7 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
     display: flex;
     align-items: center;
     gap: 5px;
-    white-space: nowrap;
+    min-width: 0;
   }
 
   .panel-dot {
@@ -887,6 +994,81 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
     flex-direction: column;
     gap: 4px;
   }
+  .slides-deck-locked-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 7px;
+    background: rgba(16, 185, 129, 0.14);
+    border-bottom: 1px solid rgba(16, 185, 129, 0.42);
+    font-size: 9.5px;
+    color: #a7f3d0;
+    flex-shrink: 0;
+  }
+  .slides-deck-locked-bar.visible {
+    display: flex;
+  }
+  .slides-deck-grid.deck-locked .lyric-slide-card {
+    cursor: not-allowed;
+    opacity: 0.68;
+    pointer-events: none;
+  }
+  .slides-deck-grid.deck-locked .lyric-slide-card.active {
+    opacity: 1;
+    border-color: #10b981;
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+  }
+  .sunday-setlist-box {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.12), rgba(15, 23, 42, 0.92));
+    border: 1px solid rgba(249, 115, 22, 0.42);
+    border-radius: 5px;
+    padding: 4px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sunday-setlist-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    color: #fdba74;
+    letter-spacing: 0.3px;
+  }
+  .sunday-setlist-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .sunday-song-btn {
+    background: #131c2e;
+    border: 1px solid #2a3b5c;
+    color: #e2e8f0;
+    border-radius: 4px;
+    padding: 3px 5px;
+    font-size: 9.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.12s;
+  }
+  .sunday-song-btn:hover {
+    background: #1d2b47;
+    border-color: var(--orange);
+    color: #fff;
+  }
+  .sunday-song-btn.active {
+    background: rgba(249, 115, 22, 0.28);
+    border-color: var(--orange);
+    color: #fde68a;
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.35);
+  }
   .lyric-slide-card {
     background: #131c2e;
     border: 1.5px solid #243452;
@@ -1010,7 +1192,7 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
   <!-- ==================== TOP MASTER BROADCAST HEADER ==================== -->
   <header class="topbar">
     <div class="brand-group" style="cursor:pointer;" onclick="openAboutUsModal()" title="Klik untuk info About Us, pprz.net, Lesen & Sumber Projek">
-      <div class="brand-logo">MEGA</div>
+      <div class="brand-logo" style="padding:2px; background:rgba(11,31,75,0.9); border:1.5px solid var(--gold);"><img src="./assets/logo-sib.png" alt="SIB Logo" style="width:100%; height:100%; object-fit:contain; border-radius:50%;"></div>
       <div class="brand-title">
         <span>MEGA OBS STUDIO <span style="font-size:9.5px; color:var(--gold); font-weight:700;">by MIKE • pprz.net</span></span>
         <span class="brand-sub" id="obsVersionText">OBS WS v5 • Church HUD • 28 Lyric DBs</span>
@@ -1065,6 +1247,7 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
       <button class="btn btn-purple btn-sm" onclick="openPresetStudioDrawer('scripture')" title="Open Verse, Sermon & Ticker Presets Editor Studio">📋 PRESET STUDIO</button>
       <button class="btn btn-orange btn-sm" onclick="openLyricStudioDrawer()" title="Open Full Song & Lyric Database Editor + Multi-Site Scraper">🎵 DB STUDIO</button>
       <button class="btn btn-gold btn-sm" onclick="openObsUrlsModal()" title="OBS Browser Source URLs & 1-Click Auto-Inject into OBS">🔗 OBS URLs</button>
+      <button class="btn btn-sm" style="border-color:#38bdf8; color:#38bdf8;" onclick="openSettingsDrawer('obs')" title="Open MegaOBS System Settings Center (OBS, Macros, Church Branding, Logo/QR, HUD, Lyrics, Backup & Diagnostics)">⚙️ SETTINGS</button>
       <button class="btn btn-sm" style="border-color:var(--gold); color:var(--gold);" onclick="openAboutUsModal()" title="About Us, Open Source License, Credits & Disclaimer">ℹ️ ABOUT</button>
       <button class="btn btn-sm" id="btnFullscreen" title="Toggle Fullscreen One-Screen Workstation">⛶</button>
     </div>
@@ -1079,14 +1262,14 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
     <section class="column">
       <!-- OBS Scenes Panel -->
       <div class="panel" style="flex: 1;">
-        <div class="panel-header">
+        <div class="panel-header panel-header-stacked">
           <div class="panel-title">
             <span class="panel-dot" style="background: var(--pgm-red);"></span>
             <span>1. OBS SCENES (<span id="sceneCountText">0</span>)</span>
           </div>
-          <div style="display:flex; gap:3px;">
+          <div class="panel-header-actions">
             <button class="btn btn-xs" id="btnAddScene" title="Create New Scene in OBS">+ SCENE</button>
-            <button class="btn btn-xs" id="btnRefreshState" title="Sync Full State from OBS">↻</button>
+            <button class="btn btn-xs" id="btnRefreshState" style="flex:0 0 auto; padding:2px 8px;" title="Sync Full State from OBS">↻ SYNC</button>
           </div>
         </div>
         <div class="scene-meta-bar">
@@ -1242,13 +1425,14 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
          ========================================================================= -->
     <section class="column">
       <div class="panel" style="flex: 1;">
-        <div class="panel-header">
+        <div class="panel-header panel-header-stacked">
           <div class="panel-title">
             <span class="panel-dot" style="background: var(--gold);"></span>
-            <span>2. CHURCH HUD & LOWER-THIRDS</span>
+            <span>2. CHURCH HUD &amp; LOWER-THIRDS</span>
           </div>
-          <div style="display:flex; gap:3px;">
-            <button class="btn btn-gold btn-xs" onclick="pushQuickNatalPreset()" title="Load & Push Natal & Graduasi PKK 2026 Preset">⚡ NATAL PRESET</button>
+          <div class="panel-header-actions">
+            <button class="btn btn-primary btn-xs" onclick="pushQuickSundayServicePreset()" title="Load &amp; Push Kebaktian Ahad 13/12/2026 Preset (WL: Marina, Musicians, Dancers &amp; Song Setlist)">⛪ AHAD 13/12</button>
+            <button class="btn btn-gold btn-xs" onclick="pushQuickNatalPreset()" title="Load &amp; Push Kebaktian Natal SIB Kawasan Papar 2026 (Dewan Kg Marahang) Preset">🎄 NATAL 2026</button>
             <a href="hud.php" target="_blank" class="btn btn-xs" title="Open 1080p Church HUD in New Tab">↗ HUD</a>
           </div>
         </div>
@@ -1258,8 +1442,9 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
               <span class="field-label">HUD SCENE SWITCHER (KEYS 1–5)</span>
-              <select id="hudThemeSelect" class="select-compact" style="width:145px; padding:1px 4px; font-size:9.5px;" onchange="changeHudTheme(this.value)" title="Sacred Color Theme">
-                <option value="natal-blue">Theme: Natal Blue & Gold</option>
+              <select id="hudThemeSelect" class="select-compact" style="width:155px; padding:1px 4px; font-size:9.5px;" onchange="changeHudTheme(this.value)" title="Sacred Color Theme">
+                <option value="natal-christmas" selected>🎄 Natal 2026 (Blue/Red/Gold)</option>
+                <option value="natal-blue">Theme: Natal Blue &amp; Gold</option>
                 <option value="celestial-gold">Theme: Celestial Gold</option>
                 <option value="royal-purple">Theme: Royal Purple</option>
                 <option value="heavenly-blue">Theme: Heavenly Blue</option>
@@ -1388,7 +1573,7 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
                 <div class="grid-2">
                   <div class="field-group">
                     <label class="field-label">Reference</label>
-                    <input type="text" id="hudScriptureRef" class="input-compact" value="Mikha 5:1–3">
+                    <input type="text" id="hudScriptureRef" class="input-compact" value="Lukas 2:11">
                   </div>
                   <div class="field-group">
                     <label class="field-label">Version</label>
@@ -1397,7 +1582,7 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
                 </div>
                 <div class="field-group">
                   <label class="field-label">Verse Text (Ayat Firman)</label>
-                  <textarea id="hudScriptureText" class="textarea-compact" rows="3">Tetapi engkau, hai Betlehem Efrata, hai yang terkecil di antara kaum-kaum Yehuda, dari padamu akan bangkit bagi-Ku seorang yang akan memerintah Israel, yang permulaannya sudah sejak purbakala, sejak dahulu kala.</textarea>
+                  <textarea id="hudScriptureText" class="textarea-compact" rows="3">Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud.</textarea>
                 </div>
 
                 <!-- Verse Phone Readability: Text Size, Font Family & Style Controls -->
@@ -1457,25 +1642,25 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
                 </div>
                 <div class="field-group">
                   <label class="field-label">Sermon Title (Tajuk Khutbah)</label>
-                  <input type="text" id="hudSermonTitle" class="input-compact" value="Aku Kecil, Aku Berharga">
+                  <input type="text" id="hudSermonTitle" class="input-compact" value="Kristus Datang Membawa Pengharapan Bagi Dunia">
                 </div>
                 <div class="grid-2">
                   <div class="field-group">
                     <label class="field-label">Speaker Name</label>
-                    <input type="text" id="hudSpeakerName" class="input-compact" value="Pta. Tinggih Sulog">
+                    <input type="text" id="hudSpeakerName" class="input-compact" value="Rev Stephen Rining Upai">
                   </div>
                   <div class="field-group">
                     <label class="field-label">Scripture Ref</label>
-                    <input type="text" id="hudSermonScripture" class="input-compact" value="Mikha 5:1–3">
+                    <input type="text" id="hudSermonScripture" class="input-compact" value="Lukas 2:11">
                   </div>
                 </div>
                 <div class="field-group">
                   <label class="field-label">Speaker Role / Title</label>
-                  <input type="text" id="hudSpeakerRole" class="input-compact" value="Pengkhotbah Kebaktian Natal & Graduasi PKK">
+                  <input type="text" id="hudSpeakerRole" class="input-compact" value="Pengkhotbah • Kebaktian Natal SIB Kawasan Papar">
                 </div>
                 <div class="field-group">
                   <label class="field-label">Event / Series Subtitle</label>
-                  <input type="text" id="hudSermonSeries" class="input-compact" value="Sambutan Natal & Graduasi PKK SIB Kawasan Papar 2026">
+                  <input type="text" id="hudSermonSeries" class="input-compact" value="Sambutan Hari Natal Peringkat SIB Kawasan Papar 2026">
                 </div>
 
                 <!-- Sermon / Speaker Lower-Third Size, Position (Lower-Second) & Style Controls -->
@@ -1578,13 +1763,13 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
                 <div class="field-group">
                   <label class="field-label">Ticker Badge Title</label>
                   <div style="display:flex; gap:4px;">
-                    <input type="text" id="hudTickerBadge" class="input-compact" value="INFO NATAL & PKK">
+                    <input type="text" id="hudTickerBadge" class="input-compact" value="INFO NATAL 2026">
                     <button class="btn btn-sm" onclick="pushHudTickerBadge()">Set Badge</button>
                   </div>
                 </div>
                 <div class="field-group">
                   <label class="field-label">Marquee Running Announcement Text</label>
-                  <textarea id="hudTickerText" class="textarea-compact" rows="3">Shalom! Selamat Datang ke Kebaktian Natal & Graduasi PKK SIB Kawasan Papar 2026 • Tema: "Aku Kecil, Aku Berharga" (Mikha 5:1–3) • Tempat: Gereja SIB Kayau • Pengkhotbah: Pta. Tinggih Sulog • Tarikh: 22 Nov 2026 (Ahad 9.30 Pagi) • Warna Baju: Biru • Pengerusi PKK: Welter Lainor • Tuhan Yesus Memberkati!</textarea>
+                  <textarea id="hudTickerText" class="textarea-compact" rows="3">Shalom! Selamat Datang ke Sambutan Hari Natal Peringkat SIB Kawasan Papar Tahun 2026 • Tema: "Kristus Datang Membawa Pengharapan Bagi Dunia" (Lukas 2:11) • Tarikh: 5 – 6 Disember 2026 • Tempat: Dewan Kg Marahang • Perasmi: Pta Tinggih Sulog • Pengkhotbah: Rev Stephen Rining Upai • Pengerusi: Pta Jolis Boliking • Tuhan Yesus Memberkati!</textarea>
                 </div>
                 <div style="display:flex; gap:4px;">
                   <button class="btn btn-gold" style="flex:1;" onclick="pushHudTickerText(true)">⚡ Push & Show Ticker</button>
@@ -1668,14 +1853,14 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
                   </div>
                   <div class="field-group">
                     <label class="field-label">Sub-Tajuk / Tempat &amp; Tarikh</label>
-                    <input type="text" id="hudServiceSubtitle" class="input-compact" value="GEREJA SIB KAYAU • 22 NOV 2026">
+                    <input type="text" id="hudServiceSubtitle" class="input-compact" value="DEWAN KG MARAHANG • 5–6 DIS 2026">
                   </div>
                 </div>
 
                 <div class="grid-2">
                   <div class="field-group">
                     <label class="field-label">Lencana Tengah (Event Badge)</label>
-                    <input type="text" id="hudServiceTitle" class="input-compact" value="KEBAKTIAN NATAL & GRADUASI PKK">
+                    <input type="text" id="hudServiceTitle" class="input-compact" value="KEBAKTIAN NATAL 2026">
                   </div>
                   <div class="field-group">
                     <label class="field-label">Teks Lencana LIVE (LIVE Badge)</label>
@@ -1701,15 +1886,28 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
                   <div class="grid-2">
                     <div class="field-group">
                       <label class="field-label">Kelegapan Kotak (Opacity): <span id="headerOpacityValText" style="color:var(--gold); font-family:var(--font-mono);">94%</span></label>
-                      <input type="range" id="hudHeaderOpacity" min="0.40" max="1.00" step="0.02" value="0.94" oninput="onHeaderStyleChange()" style="width:100%; accent-color:var(--gold); cursor:pointer;">
+                      <input type="range" id="hudHeaderOpacity" min="0.00" max="1.00" step="0.02" value="0.94" oninput="onHeaderStyleChange()" style="width:100%; accent-color:var(--gold); cursor:pointer;">
                     </div>
                     <div class="field-group">
                       <label class="field-label">Gaya Header (Header Style)</label>
                       <select id="hudHeaderStyle" class="select-compact" onchange="onHeaderStyleChange()">
-                        <option value="solid-gold" selected>Solid Navy &amp; Gold Card (Jelas)</option>
-                        <option value="full-top-bar">Full-Width TV Top Banner</option>
-                        <option value="royal-gradient">Royal Blue Capsule Pill</option>
-                        <option value="cinema-clean">Cinema Shadow (Tanpa Kotak)</option>
+                        <optgroup label="✨ Kompak / Sudut / Terapung (Bukan Bar Panjang)">
+                          <option value="split-corners">◫ Split Floating Corners (Kiri &amp; Kanan Asing)</option>
+                          <option value="twin-capsules">💊 Twin Glass Capsules (2 Pil Terapung)</option>
+                          <option value="broadcast-bug-left">📺 TV Corner Bug (Lencana Kiri + Jam Kanan)</option>
+                          <option value="compact-left-stack">↙ Compact Top-Left Stack (Semua di Kiri Atas)</option>
+                          <option value="compact-right-stack">↘ Compact Top-Right Stack (Semua di Kanan Atas)</option>
+                          <option value="center-island">🏝️ Floating Center Island (Pulau Tengah Kompak)</option>
+                          <option value="tv-news-flags">📡 TV Broadcast Slanted Flags (Gaya Berita TV)</option>
+                          <option value="sacred-crest-badge">🛡️ Sacred Crest &amp; Ribbon (Lencana Gereja)</option>
+                          <option value="minimal-logo-live">✨ Minimal Floating (Logo &amp; Jam Tanpa Kotak)</option>
+                        </optgroup>
+                        <optgroup label="📏 Bar Panjang Klasik (Full-Width Bar)">
+                          <option value="solid-gold" selected>Solid Navy &amp; Gold Card (Bar Klasik)</option>
+                          <option value="full-top-bar">Full-Width TV Top Banner (Tepi ke Tepi)</option>
+                          <option value="royal-gradient">Royal Blue Capsule Bar (Bar Panjang)</option>
+                          <option value="cinema-clean">Cinema Shadow Row (Tanpa Kotak)</option>
+                        </optgroup>
                       </select>
                     </div>
                   </div>
@@ -1744,14 +1942,14 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
          ========================================================================= -->
     <section class="column">
       <div class="panel" style="flex: 1;">
-        <div class="panel-header">
+        <div class="panel-header panel-header-stacked">
           <div class="panel-title">
             <span class="panel-dot" style="background: var(--orange);"></span>
-            <span>3. LYRIC DB & MULTICAST PROJECTOR</span>
+            <span>3. LYRIC DB &amp; MULTICAST PROJECTOR</span>
           </div>
-          <div style="display:flex; gap:3px;">
+          <div class="panel-header-actions">
             <button class="btn btn-xs" onclick="openLyricStudioDrawer()" title="Edit Songs, Strip Chords, or Scrape">✎ DB EDITOR</button>
-            <a href="obs.php" target="_blank" class="btn btn-orange btn-xs" title="Open 1080p Lyric Overlay Tab">↗ LYRIC</a>
+            <a href="obs.php" target="_blank" class="btn btn-orange btn-xs" title="Open 1080p Lyric Overlay Tab">↗ OPEN LYRIC</a>
           </div>
         </div>
 
@@ -1768,13 +1966,33 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
             </select>
           </div>
 
-          <div style="display:flex; gap:4px;">
-            <input type="search" id="lyricQuickSearch" class="input-compact" placeholder="🔍 Search 3,250+ songs (title, artist, lyrics)..." oninput="debounceLyricQuickSearch()">
+          <!-- Offline Easyslides Backup Setlist: Sunday Service 13/12/2026 -->
+          <div class="sunday-setlist-box" id="sundaySetlistBox">
+            <div class="sunday-setlist-head">
+              <span>🎵 SETLIST AHAD 13/12 (BACKUP)</span>
+              <div style="display:flex; gap:3px; align-items:center;">
+                <a href="https://youtube.com/playlist?list=PLXsDuAxZO2C4&amp;si=5JNAk8cqpbur_SEY" target="_blank" rel="noopener" class="btn btn-xs" style="padding:1px 5px; font-size:8.5px; color:#fca5a5; border-color:rgba(239,68,68,0.45);" title="Open YouTube Song Reference Playlist">▶ YT Ref</a>
+                <button type="button" class="btn btn-xs" id="btnToggleSundaySetlist" style="padding:1px 5px; font-size:8.5px;" onclick="toggleSundaySetlistView()" title="Hide/Show Setlist Buttons">▾</button>
+              </div>
+            </div>
+            <div id="sundaySetlistGrid" class="sunday-setlist-grid"></div>
           </div>
 
-          <select id="lyricSongResults" class="select-compact" onchange="loadSelectedLyricSong(this.value)">
+          <div style="display:flex; gap:4px; align-items:center;">
+            <input type="search" id="lyricQuickSearch" class="input-compact" style="flex:1;" placeholder="🔍 Search title, artist, or lyric words..." oninput="debounceLyricQuickSearch()" onkeydown="onLyricSearchKeydown(event)">
+            <button type="button" class="btn btn-xs" id="btnManualOverride" onclick="toggleManualOverride()" title="Manual Override Easyslides: Take direct manual screen control even while Easyslides is connected">✋ OVERRIDE</button>
+          </div>
+
+          <div id="lyricLiveSearchList" class="lyric-search-dropdown" style="display:none;"></div>
+
+          <select id="lyricSongResults" class="select-compact" onchange="selectSearchedLyricSong(this.value)">
             <option value="">— Select song to project live —</option>
           </select>
+
+          <div id="lyricOverrideBanner" style="display:none; background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.5); border-radius:4px; padding:3px 6px; font-size:9.5px; color:#fde68a; align-items:center; justify-content:space-between; gap:4px;">
+            <span>✋ <strong>MANUAL OVERRIDE ON</strong> — Easyslides paused</span>
+            <button type="button" class="btn btn-xs" style="padding:1px 5px; font-size:8.5px;" onclick="toggleManualOverride(false)">Resume ES</button>
+          </div>
         </div>
 
         <!-- Active Song Header & Transport Controls -->
@@ -1784,11 +2002,17 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
             <div id="activeProjectedSlideMeta" style="font-size:9px; color:var(--text-muted);">Click any slide below or use ◀ / ▶</div>
           </div>
           <div style="display:flex; gap:3px; flex-shrink:0;">
-            <button class="btn btn-xs" onclick="stepLyricSlide(-1)" title="Previous Slide (Left/Up Arrow)">◀</button>
-            <button class="btn btn-xs" onclick="stepLyricSlide(1)" title="Next Slide (Right/Down Arrow)">▶</button>
+            <button class="btn btn-xs" id="btnLyricPrev" onclick="stepLyricSlide(-1)" title="Previous Slide (Left/Up Arrow)">◀</button>
+            <button class="btn btn-xs" id="btnLyricNext" onclick="stepLyricSlide(1)" title="Next Slide (Right/Down Arrow)">▶</button>
             <button class="btn btn-xs" id="btnLyricBlack" onclick="toggleLyricBlack()" title="Black Screen">⬛ BLK</button>
             <button class="btn btn-xs" id="btnLyricClear" onclick="toggleLyricClear()" title="Clear Lyrics">🧹 CLR</button>
           </div>
+        </div>
+
+        <!-- Lock Notice Bar (shown automatically when Easyslides is connected & Override is OFF) -->
+        <div id="lyricLockedBar" class="slides-deck-locked-bar">
+          <span>🔒 <strong>EASYSLIDES LIVE</strong> — Slides locked</span>
+          <button type="button" class="btn btn-xs" style="border-color:#fde047; color:#fde047; padding:1px 6px; font-size:8.5px;" onclick="toggleManualOverride(true)">✋ Override</button>
         </div>
 
         <!-- Slide Cards Grid (Scrollable internal list) -->
@@ -1798,27 +2022,62 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
 
         <!-- Lyric Overlay Styling & Stage Alert Footer -->
         <div style="padding:5px; background:#0a101d; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:4px; flex-shrink:0;">
-          <div style="display:grid; grid-template-columns: 1.2fr 0.9fr 54px 54px; gap:3px;">
-            <select id="cfgLyricTheme" class="select-compact" onchange="saveLyricOverlayStyle()" title="Lyric Overlay Theme">
-              <option value="glass">Glass Card</option>
-              <option value="cinema">Cinema Outline</option>
-              <option value="gradient">Gradient Bar</option>
-              <option value="stage">Stage Monitor</option>
+          <!-- Row 1: Style & Position -->
+          <div style="display:grid; grid-template-columns: 1.55fr 1fr; gap:4px;">
+            <select id="cfgLyricTheme" class="select-compact" onchange="saveLyricOverlayStyle()" title="Lyric Overlay Style">
+              <option value="cinema">Cinema Outline (Transparent)</option>
+              <option value="neon-worship">Neon Glow (Transparent)</option>
+              <option value="karaoke-bold">ALL CAPS Bold (Transparent)</option>
+              <option value="sacred-serif">Sacred Serif (Transparent)</option>
+              <option value="minimal-bar">Accent Left Bar (Transparent)</option>
+              <option value="gradient">Worship Gradient (Transparent Fade)</option>
+              <option value="glass">Glass Card (Adjustable Opacity)</option>
+              <option value="royal-gold">Royal Gold Banner (Card)</option>
+              <option value="modern-pill">Modern Pill Capsule (Card)</option>
+              <option value="stage">Stage Confidence Monitor</option>
             </select>
             <select id="cfgLyricPos" class="select-compact" onchange="saveLyricOverlayStyle()" title="Vertical Position">
-              <option value="bottom">Bottom</option>
-              <option value="center">Center</option>
-              <option value="top">Top</option>
+              <option value="bottom">⬇ Bottom</option>
+              <option value="center">⌖ Center</option>
+              <option value="top">⬆ Top</option>
             </select>
-            <input type="number" id="cfgLyricFontSize" class="input-compact" value="42" min="20" max="90" onchange="saveLyricOverlayStyle()" title="Font Size (px)">
-            <input type="number" id="cfgLyricOpacity" class="input-compact" value="0.78" step="0.05" min="0" max="1" onchange="saveLyricOverlayStyle()" title="Box Opacity">
+          </div>
+
+          <!-- Row 2: Text / Font Family Selector -->
+          <div style="display:flex; align-items:center; gap:4px;">
+            <span style="font-size:9px; color:var(--text-muted); font-weight:700; white-space:nowrap;">FONT:</span>
+            <select id="cfgLyricFontFamily" class="select-compact" style="flex:1;" onchange="saveLyricOverlayStyle()" title="Lyric Text Font Family">
+              <option value="sans">Modern Sans (Plus Jakarta Sans)</option>
+              <option value="outfit">Broadcast Bold (Outfit)</option>
+              <option value="inter">Clean Sans (Inter / Segoe UI)</option>
+              <option value="serif">Sacred Cinzel (Classic Hymnal)</option>
+              <option value="georgia">Classic Serif (Georgia)</option>
+              <option value="mono">Stage Mono (JetBrains Mono)</option>
+              <option value="arial-black">Heavy Impact (Arial Black)</option>
+            </select>
+          </div>
+
+          <!-- Row 3: Size, Opacity, Live Color Selectors (outside modal!), & MC Button -->
+          <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+            <span style="font-size:8.5px; color:var(--text-muted); font-weight:700;">SZ:</span>
+            <input type="number" id="cfgLyricFontSize" class="input-compact" value="42" min="20" max="90" style="width:46px; padding:2px 4px;" onchange="saveLyricOverlayStyle()" title="Font Size (px)">
+            <span style="font-size:8.5px; color:var(--text-muted); font-weight:700;">OP:</span>
+            <input type="number" id="cfgLyricOpacity" class="input-compact" value="0.78" step="0.05" min="0" max="1" style="width:46px; padding:2px 4px;" onchange="saveLyricOverlayStyle()" title="Background Opacity (0 = Transparent, 1 = Solid)">
+            <label style="display:inline-flex; align-items:center; gap:2px; font-size:8.5px; color:var(--text-muted); font-weight:700; cursor:pointer;" title="Pick Lyric Text Color (Live Preview)">
+              TXT
+              <input type="color" id="cfgLyricTextColorBar" class="color-chip-input" value="#ffffff" oninput="onLyricColorInput('text', this.value)">
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:2px; font-size:8.5px; color:var(--text-muted); font-weight:700; cursor:pointer;" title="Pick Accent / Section Color (Live Preview)">
+              ACC
+              <input type="color" id="cfgLyricAccentColorBar" class="color-chip-input" value="#f97316" oninput="onLyricColorInput('accent', this.value)">
+            </label>
+            <button class="btn btn-xs" style="margin-left:auto;" onclick="openMulticastModal()" title="Easyslides 5.2 TCP Client & Extra Overlay Settings">🔌 MC</button>
           </div>
 
           <div style="display:flex; gap:3px; align-items:center;">
             <input type="text" id="lyricAlertInput" class="input-compact" placeholder="🔔 Stage Alert Message..." style="flex:1;">
             <button class="btn btn-xs btn-orange" onclick="sendLyricAlert()">Alert</button>
             <button class="btn btn-xs" onclick="clearLyricAlert()">✕</button>
-            <button class="btn btn-xs" onclick="openMulticastModal()" title="Easyslides 5.2 Multicast TCP Settings">🔌 MC</button>
           </div>
         </div>
       </div>
@@ -1888,6 +2147,14 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
         </div>
         <button class="btn btn-sm" onclick="copyTextById('urlLyricStage')">Copy URL</button>
       </div>
+
+      <div class="url-row" style="border-color:rgba(59,130,246,0.55); background:rgba(30,58,138,0.18);">
+        <div style="min-width:0; flex:1;">
+          <div style="font-weight:800; color:#7dd3fc; font-size:11px;">🎬 3× Transparent Church OBS Stinger Videos (1080p60 VP9 Alpha • Cut: 900ms):</div>
+          <div class="url-code" style="color:#cbd5e1;">assets/stingers/sib_stinger_1..3_*.webm — Live Preview, Copy OBS Path &amp; Download</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="closeModalById('obsUrlsModal'); openSettingsDrawer('urls');">🎬 Open Stingers</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1898,11 +2165,11 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
 <div class="modal-backdrop" id="multicastModal">
   <div class="modal-card" style="width:440px;">
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px;">
-      <strong style="font-size:13px;">🔌 Easyslides 5.2 Multicast TCP Listener</strong>
+      <strong style="font-size:13px;">🔌 Easyslides 5.2 TCP Client Connection (Connect to Port)</strong>
       <button class="btn btn-sm" onclick="closeModalById('multicastModal')">✕</button>
     </div>
     <div id="mcModalStatusMsg" style="font-size:11px; color:var(--text-muted); background:#0a101d; padding:8px; border-radius:5px; border:1px solid var(--border);">
-      In Easyslides 5.2, open the <strong>Multicast</strong> tab and click <strong>Start Multicast</strong> (Port 9701).
+      MegaOBS connects outbound as a TCP client to Easyslides' IP &amp; Port (default <code>9701</code>). Make sure Multicast is started in Easyslides 5.2.
     </div>
     <div class="grid-2">
       <div class="field-group">
@@ -1930,11 +2197,17 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
     <div class="grid-2">
       <div class="field-group">
         <label class="field-label">Text Color</label>
-        <input type="text" id="cfgLyricTextColor" class="input-compact" value="#ffffff" onchange="saveLyricOverlayStyle()">
+        <div style="display:flex; gap:5px; align-items:center;">
+          <input type="color" id="cfgLyricTextColorPicker" class="color-chip-input" style="width:34px; height:26px;" value="#ffffff" oninput="onLyricColorInput('text', this.value)">
+          <input type="text" id="cfgLyricTextColor" class="input-compact" style="font-family:var(--font-mono);" value="#ffffff" onchange="onLyricColorInput('text', this.value)">
+        </div>
       </div>
       <div class="field-group">
         <label class="field-label">Accent Color</label>
-        <input type="text" id="cfgLyricAccentColor" class="input-compact" value="#f97316" onchange="saveLyricOverlayStyle()">
+        <div style="display:flex; gap:5px; align-items:center;">
+          <input type="color" id="cfgLyricAccentColorPicker" class="color-chip-input" style="width:34px; height:26px;" value="#f97316" oninput="onLyricColorInput('accent', this.value)">
+          <input type="text" id="cfgLyricAccentColor" class="input-compact" style="font-family:var(--font-mono);" value="#f97316" onchange="onLyricColorInput('accent', this.value)">
+        </div>
       </div>
     </div>
     <div style="display:flex; gap:12px; padding:4px 0;">
@@ -1945,9 +2218,10 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
         <input type="checkbox" id="cfgLyricShowTitle" checked onchange="saveLyricOverlayStyle()"> Show Song Title
       </label>
     </div>
-    <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:4px;">
-      <button class="btn btn-danger" onclick="stopMulticastDaemon()">⏹ Stop Listener</button>
-      <button class="btn btn-success" onclick="startMulticastDaemon()">🔌 Connect & Start Listener</button>
+    <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:4px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="testMulticastPort()">⚡ Test Port</button>
+      <button class="btn btn-danger" onclick="stopMulticastDaemon()">⏹ Disconnect</button>
+      <button class="btn btn-success" onclick="startMulticastDaemon()">🔌 Connect to Port</button>
     </div>
   </div>
 </div>
@@ -1987,6 +2261,25 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
       </div>
     </div>
     <iframe id="presetStudioIframe" src="about:blank" style="flex:1; width:100%; border:none; background:#0b111e;"></iframe>
+  </div>
+</div>
+
+<!-- ============================================================================
+     MODAL 3C: MEGAOBS UNIFIED SYSTEM SETTINGS STUDIO DRAWER
+     ============================================================================ -->
+<div class="modal-backdrop" id="settingsStudioDrawer">
+  <div class="drawer-card">
+    <div style="background:#131d31; border-bottom:1px solid var(--border); padding:8px 14px; display:flex; align-items:center; justify-content:space-between;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <strong style="font-size:13px; color:#fff;">⚙️ MegaOBS System Settings Center</strong>
+        <span style="font-size:11px; color:var(--gold);">OBS WebSocket • Macros • Church Branding &amp; Logo/QR • HUD • Lyrics • Backup &amp; Health</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <a href="settings.php" target="_blank" id="settingsStudioNewTabBtn" class="btn btn-sm">↗ Open in New Tab</a>
+        <button class="btn btn-danger btn-sm" onclick="closeSettingsDrawer()">✕ Close &amp; Apply Settings</button>
+      </div>
+    </div>
+    <iframe id="settingsStudioIframe" src="about:blank" style="flex:1; width:100%; border:none; background:#070b14;"></iframe>
   </div>
 </div>
 
@@ -2480,6 +2773,7 @@ $baseUrl = "{$scheme}://{$hostHeader}{$basePath}";
  * ============================================================================
  */
 const INITIAL_CONFIG = <?= json_encode($obsWsConfig, JSON_UNESCAPED_SLASHES) ?>;
+const INITIAL_APP_SETTINGS = <?= json_encode($appSettings, JSON_UNESCAPED_SLASHES) ?>;
 const BASE_URL = <?= json_encode($baseUrl, JSON_UNESCAPED_SLASHES) ?>;
 
 /* -------------------- PURE JS SHA-256 + BASE64 FOR LAN HTTP -------------------- */
@@ -4000,7 +4294,7 @@ async function simulateObsRequest(type) {
 let hudChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('sib_church_hud_sync') : null;
 let hudState = {
   scene: 'overlay',
-  theme: 'natal-blue',
+  theme: 'natal-christmas',
   headerVisible: true,
   tickerVisible: false,
   speakerLtVisible: false,
@@ -4015,6 +4309,10 @@ if (hudChannel) {
   hudChannel.onmessage = (e) => {
     if (e.data && e.data.action === 'PRESETS_UPDATED') {
       initHudPresets();
+      return;
+    }
+    if (e.data && e.data.action === 'SETTINGS_UPDATED') {
+      reloadAppliedSettingsFromServer(e.data.section || 'all');
       return;
     }
     applyIncomingHudState(e.data);
@@ -4486,28 +4784,35 @@ function centerQrSpotlight() {
 function pushQuickNatalPreset() {
   const payload = {
     churchName: "SIB KAWASAN PAPAR 2026",
-    serviceTitle: "KEBAKTIAN NATAL & GRADUASI PKK",
-    serviceSubtitle: "SAMBUTAN NATAL & GRADUASI KANAK-KANAK 2026",
-    churchMotto: "Aku Kecil, Aku Berharga (Mikha 5:1–3)",
-    landingTitle: "KEBAKTIAN NATAL & GRADUASI PKK",
-    landingSubtitle: "AKU KECIL, AKU BERHARGA • GEREJA SIB KAYAU",
-    sermonTitle: "Aku Kecil, Aku Berharga",
-    sermonSeries: "Sambutan Natal & Graduasi PKK SIB Kawasan Papar 2026",
-    speakerName: "Pta. Tinggih Sulog",
-    speakerRole: "Pengkhotbah Kebaktian Natal & Graduasi PKK",
-    sermonScripture: "Mikha 5:1–3",
-    scriptureRef: "Mikha 5:1–3",
+    serviceTitle: "KEBAKTIAN NATAL 2026",
+    serviceSubtitle: "DEWAN KG MARAHANG • 5–6 DIS 2026",
+    churchMotto: "Kristus Datang Membawa Pengharapan Bagi Dunia (Lukas 2:11)",
+    landingTitle: "KEBAKTIAN NATAL 2026",
+    landingSubtitle: "\"KRISTUS DATANG MEMBAWA PENGHARAPAN BAGI DUNIA\" • DEWAN KG MARAHANG",
+    breakTitle: "IBADAH AKAN BERSAMBUNG SEBENTAR LAGI",
+    breakDesc: "Sesi Sambutan Hari Natal Peringkat SIB Kawasan Papar 2026 akan bersambung sebentar lagi. Sediakan hati & sukacita memuji Tuhan.",
+    socialFb: "SIB Kawasan Papar",
+    socialYt: "SIB Kawasan Papar",
+    sermonTitle: "Kristus Datang Membawa Pengharapan Bagi Dunia",
+    sermonSeries: "Sambutan Hari Natal Peringkat SIB Kawasan Papar 2026",
+    speakerName: "Rev Stephen Rining Upai",
+    speakerRole: "Pengkhotbah • Kebaktian Natal SIB Kawasan Papar",
+    sermonScripture: "Lukas 2:11",
+    scriptureRef: "Lukas 2:11",
     scriptureVersion: "Alkitab TB",
-    scriptureText: "Tetapi engkau, hai Betlehem Efrata, hai yang terkecil di antara kaum-kaum Yehuda, dari padamu akan bangkit bagi-Ku seorang yang akan memerintah Israel, yang permulaannya sudah sejak purbakala, sejak dahulu kala.",
-    tickerText: "Shalom! Selamat Datang ke Kebaktian Natal & Graduasi PKK SIB Kawasan Papar 2026 • Tema: 'Aku Kecil, Aku Berharga' (Mikha 5:1–3) • Tempat: Gereja SIB Kayau • Pengkhotbah: Pta. Tinggih Sulog • Tarikh: 22 Nov 2026 (Ahad 9.30 Pagi) • Warna Baju: Biru • Pengerusi PKK: Welter Lainor • Tuhan Yesus Memberkati!",
-    tickerBadge: "INFO NATAL & PKK",
-    theme: "natal-blue",
+    scriptureText: "Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud.",
+    tickerText: "Shalom! Selamat Datang ke Sambutan Hari Natal Peringkat SIB Kawasan Papar Tahun 2026 • Tema: \"Kristus Datang Membawa Pengharapan Bagi Dunia\" (Lukas 2:11) • Tarikh: 5 – 6 Disember 2026 • Tempat: Dewan Kg Marahang • Perasmi: Pta Tinggih Sulog • Pengkhotbah: Rev Stephen Rining Upai • Pengerusi: Pta Jolis Boliking • Tuhan Yesus Memberkati!",
+    tickerBadge: "INFO NATAL 2026",
+    theme: "natal-christmas",
     givingBank: "Public Bank",
     givingAccount: "3235424420",
     givingName: "SIB PEKAN PAPAR",
     givingRef: "Persembahan / Perpuluhan"
   };
 
+  document.getElementById('hudChurchName').value = payload.churchName;
+  document.getElementById('hudServiceTitle').value = payload.serviceTitle;
+  document.getElementById('hudServiceSubtitle').value = payload.serviceSubtitle;
   document.getElementById('hudSermonTitle').value = payload.sermonTitle;
   document.getElementById('hudSermonSeries').value = payload.sermonSeries;
   document.getElementById('hudSpeakerName').value = payload.speakerName;
@@ -4517,11 +4822,65 @@ function pushQuickNatalPreset() {
   document.getElementById('hudScriptureText').value = payload.scriptureText;
   document.getElementById('hudTickerBadge').value = payload.tickerBadge;
   document.getElementById('hudTickerText').value = payload.tickerText;
-  document.getElementById('hudThemeSelect').value = 'natal-blue';
+  document.getElementById('hudThemeSelect').value = 'natal-christmas';
 
   sendHudCommand({ action: 'UPDATE_BULK', payload });
-  sendHudCommand({ action: 'SET_THEME', theme: 'natal-blue' });
-  showToast('Natal & Graduasi PKK 2026 Preset Pushed Live!', '#f5c242');
+  sendHudCommand({ action: 'SET_THEME', theme: 'natal-christmas' });
+  showToast('🎄 Kebaktian Natal SIB Kawasan Papar 2026 (Dewan Kg Marahang) Pushed Live!', '#f5c242');
+}
+
+function pushQuickSundayServicePreset() {
+  const payload = {
+    churchName: "SIB PEKAN PAPAR",
+    serviceTitle: "KEBAKTIAN AHAD • 13 DIS 2026",
+    serviceSubtitle: "IBADAH PAGI AHAD • WL: MARINA",
+    churchMotto: "Raja Atas Segalanya • Mazmur 100:1–5",
+    landingTitle: "KEBAKTIAN AHAD",
+    landingSubtitle: "13 DISEMBER 2026 • WL: MARINA • SIB PEKAN PAPAR",
+    breakTitle: "IBADAH AKAN BERSAMBUNG SEBENTAR LAGI",
+    breakDesc: "Kebaktian Ahad 13 Disember 2026 akan bersambung sebentar lagi. Sediakan hati untuk memuji Tuhan.",
+    sermonTitle: "Pujian & Penyembahan • Kebaktian Ahad",
+    sermonSeries: "Kebaktian Ahad • 13 Disember 2026",
+    speakerName: "Marina",
+    speakerRole: "Worship Leader • Sunday Service 13/12/2026",
+    sermonScripture: "Mazmur 100:1–5",
+    scriptureRef: "Mazmur 100:1–5",
+    scriptureVersion: "Alkitab TB",
+    scriptureText: "Bersorak-soraklah bagi TUHAN, hai seluruh bumi! Beribadahlah kepada TUHAN dengan sukacita, datanglah ke hadapan-Nya dengan sorak-sorai! Sebab TUHAN itu baik, kasih setia-Nya untuk selama-lamanya.",
+    tickerText: "Shalom! Selamat Datang ke Kebaktian Ahad (13 Disember 2026) • Worship Leader: Marina • Pemuzik: @~me. (Keyboard), @hez (Guitar), @~Zer (Bass), @~Shin_Chan (Drums) • Tarian Pujian: Pn Suzi, Pn Nancy & Pn Momoi (Ketua: Pn Nancy SIB Papar) • Tuhan Yesus Memberkati!",
+    tickerBadge: "KEBAKTIAN AHAD",
+    theme: "natal-christmas",
+    givingBank: "Public Bank",
+    givingAccount: "3235424420",
+    givingName: "SIB PEKAN PAPAR",
+    givingRef: "Persembahan / Perpuluhan"
+  };
+
+  document.getElementById('hudChurchName').value = payload.churchName;
+  document.getElementById('hudServiceTitle').value = payload.serviceTitle;
+  document.getElementById('hudServiceSubtitle').value = payload.serviceSubtitle;
+  document.getElementById('hudSermonTitle').value = payload.sermonTitle;
+  document.getElementById('hudSermonSeries').value = payload.sermonSeries;
+  document.getElementById('hudSpeakerName').value = payload.speakerName;
+  document.getElementById('hudSpeakerRole').value = payload.speakerRole;
+  document.getElementById('hudSermonScripture').value = payload.sermonScripture;
+  document.getElementById('hudScriptureRef').value = payload.scriptureRef;
+  document.getElementById('hudScriptureText').value = payload.scriptureText;
+  document.getElementById('hudTickerBadge').value = payload.tickerBadge;
+  document.getElementById('hudTickerText').value = payload.tickerText;
+  document.getElementById('hudThemeSelect').value = 'natal-christmas';
+
+  sendHudCommand({ action: 'UPDATE_BULK', payload });
+  sendHudCommand({ action: 'SET_THEME', theme: 'natal-christmas' });
+
+  // Also switch Lyric DB selector to the Sunday Service 13-12-2026 backup setlist DB
+  const dbSel = document.getElementById('lyricDbSelect');
+  if (dbSel && Array.from(dbSel.options).some(o => o.value === SUNDAY_SETLIST_DB)) {
+    dbSel.value = SUNDAY_SETLIST_DB;
+    lyricCurrentDb = SUNDAY_SETLIST_DB;
+    searchLyricDatabaseSongs(true);
+  }
+  showToast('⛪ Preset Kebaktian Ahad 13/12/2026 + Setlist Backup dimuatkan!', '#38bdf8');
 }
 
 let loadedHudPresets = {
@@ -4755,7 +5114,75 @@ let lyricLoadedTitle = '';
 let lyricLoadedAuthor = '';
 let lyricActiveSlideNo = 0;
 let lyricSearchTimer = null;
+let lyricColorSaveTimer = null;
+let lyricLastSearchItems = [];
+let lyricManualOverride = false;
 let lyricObsState = {};
+const SUNDAY_SETLIST_DB = 'Sunday Service 13-12-2026.db';
+let sundaySetlistItems = [];
+let sundaySetlistActiveRowid = 0;
+
+function toggleSundaySetlistView() {
+  const grid = document.getElementById('sundaySetlistGrid');
+  const btn = document.getElementById('btnToggleSundaySetlist');
+  if (!grid || !btn) return;
+  const hidden = grid.style.display === 'none';
+  grid.style.display = hidden ? 'grid' : 'none';
+  btn.textContent = hidden ? '▾' : '▸';
+}
+
+async function initSundaySetlistPreset() {
+  const box = document.getElementById('sundaySetlistBox');
+  const grid = document.getElementById('sundaySetlistGrid');
+  if (!box || !grid) return;
+  try {
+    const res = await fetch('api.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'list_songs', db: SUNDAY_SETLIST_DB, q: '', per_page: 25 })
+    }).then(r => r.json());
+    if (!res || !res.ok || !Array.isArray(res.items) || res.items.length === 0) {
+      box.style.display = 'none';
+      return;
+    }
+    sundaySetlistItems = res.items;
+    renderSundaySetlistButtons();
+  } catch (e) {
+    box.style.display = 'none';
+  }
+}
+
+function renderSundaySetlistButtons() {
+  const grid = document.getElementById('sundaySetlistGrid');
+  if (!grid) return;
+  grid.innerHTML = sundaySetlistItems.map(it => {
+    const active = (lyricCurrentDb === SUNDAY_SETLIST_DB && Number(it.rowid) === Number(sundaySetlistActiveRowid));
+    return `<button type="button" class="sunday-song-btn ${active ? 'active' : ''}" onclick="projectSundaySetlistSong(${Number(it.rowid)})" title="${escapeHtml(it.title1)} — klik untuk buka slaid lirik segera (Backup Easyslides Offline)">${escapeHtml(it.title1)}</button>`;
+  }).join('');
+}
+
+async function projectSundaySetlistSong(rowid) {
+  rowid = Number(rowid);
+  if (!rowid) return;
+  if (isLyricDeckLocked()) {
+    showToast('🔒 Easyslides sedang bersambung — klik ✋ OVERRIDE dahulu untuk kawal lirik manual.', '#f59e0b');
+    return;
+  }
+  const dbSel = document.getElementById('lyricDbSelect');
+  if (dbSel && Array.from(dbSel.options).some(o => o.value === SUNDAY_SETLIST_DB)) {
+    dbSel.value = SUNDAY_SETLIST_DB;
+  }
+  lyricCurrentDb = SUNDAY_SETLIST_DB;
+  sundaySetlistActiveRowid = rowid;
+  renderSundaySetlistButtons();
+  await loadSelectedLyricSong(rowid, true);
+  // Keep song dropdown synced silently
+  const sel = document.getElementById('lyricSongResults');
+  if (sel && sundaySetlistItems.length > 0) {
+    sel.innerHTML = `<option value="">— ${sundaySetlistItems.length} songs in ${escapeHtml(SUNDAY_SETLIST_DB)} —</option>` +
+      sundaySetlistItems.map(it => `<option value="${it.rowid}" ${Number(it.rowid) === rowid ? 'selected' : ''}>${escapeHtml(it.title1)}</option>`).join('');
+  }
+}
 
 async function lyricObsApi(action, data = {}) {
   const res = await fetch('obs_api.php', {
@@ -4766,18 +5193,117 @@ async function lyricObsApi(action, data = {}) {
   return await res.json();
 }
 
+function isEasyslidesLiveConnected() {
+  return !!(lyricObsState && String(lyricObsState.connection_status || '').toLowerCase() === 'connected');
+}
+
+function isLyricDeckLocked() {
+  return isEasyslidesLiveConnected() && !lyricManualOverride;
+}
+
+function renderManualOverrideUi() {
+  const locked = isLyricDeckLocked();
+  const btn = document.getElementById('btnManualOverride');
+  const banner = document.getElementById('lyricOverrideBanner');
+  const lockBar = document.getElementById('lyricLockedBar');
+  const grid = document.getElementById('lyricSlidesGrid');
+  const prevBtn = document.getElementById('btnLyricPrev');
+  const nextBtn = document.getElementById('btnLyricNext');
+  const metaEl = document.getElementById('activeProjectedSlideMeta');
+
+  if (btn) {
+    btn.classList.toggle('btn-override-active', !!lyricManualOverride);
+    btn.textContent = lyricManualOverride ? '✋ OVERRIDE: ON' : '✋ OVERRIDE';
+  }
+  if (banner) {
+    banner.style.display = lyricManualOverride ? 'flex' : 'none';
+  }
+  if (lockBar) {
+    lockBar.classList.toggle('visible', locked);
+  }
+  if (grid) {
+    grid.classList.toggle('deck-locked', locked);
+    grid.title = locked ? 'Locked while Easyslides is connected — click ✋ OVERRIDE to select lyrics manually' : '';
+  }
+  if (prevBtn) {
+    prevBtn.disabled = locked;
+    prevBtn.style.opacity = locked ? '0.4' : '1';
+  }
+  if (nextBtn) {
+    nextBtn.disabled = locked;
+    nextBtn.style.opacity = locked ? '0.4' : '1';
+  }
+  if (metaEl && lyricLoadedSlides.length > 0) {
+    const baseMeta = `Slide ${lyricActiveSlideNo} of ${lyricLoadedSlides.length}`;
+    metaEl.textContent = locked ? `🔒 ${baseMeta} (Easyslides Live)` : baseMeta;
+  }
+}
+
+async function toggleManualOverride(forceVal) {
+  const next = (forceVal !== undefined) ? !!forceVal : !lyricManualOverride;
+  lyricManualOverride = next;
+  renderManualOverrideUi();
+  try {
+    const res = await lyricObsApi('toggle_override', { manual_override: next });
+    if (res && res.ok) {
+      showToast(res.message, next ? '#f59e0b' : '#10b981');
+    }
+  } catch (e) {
+    showToast('Failed to toggle Manual Override', '#ef4444');
+  }
+}
+
 function onLyricDbChange() {
   lyricCurrentDb = document.getElementById('lyricDbSelect').value;
   searchLyricDatabaseSongs(true);
 }
 
-function debounceLyricQuickSearch() {
-  clearTimeout(lyricSearchTimer);
-  lyricSearchTimer = setTimeout(() => searchLyricDatabaseSongs(false), 180);
+function closeLyricLiveSearch() {
+  const box = document.getElementById('lyricLiveSearchList');
+  if (box) box.style.display = 'none';
 }
 
-async function searchLyricDatabaseSongs(autoLoadFirst = false) {
+function onLyricSearchKeydown(ev) {
+  if (ev.key === 'Escape') {
+    closeLyricLiveSearch();
+  } else if (ev.key === 'Enter') {
+    ev.preventDefault();
+    if (lyricLastSearchItems.length > 0) {
+      selectSearchedLyricSong(lyricLastSearchItems[0].rowid);
+    } else {
+      searchLyricDatabaseSongs(false, true);
+    }
+  }
+}
+
+function debounceLyricQuickSearch() {
+  clearTimeout(lyricSearchTimer);
   const q = document.getElementById('lyricQuickSearch').value.trim();
+  const listEl = document.getElementById('lyricLiveSearchList');
+  if (q !== '' && listEl) {
+    listEl.style.display = 'flex';
+    listEl.innerHTML = `<div class="lyric-search-head"><span>🔍 Searching "${escapeHtml(q)}"...</span><button type="button" class="btn btn-xs" style="padding:0 5px;" onclick="closeLyricLiveSearch()">✕</button></div>`;
+  } else if (listEl) {
+    listEl.style.display = 'none';
+  }
+  lyricSearchTimer = setTimeout(() => searchLyricDatabaseSongs(false), 160);
+}
+
+async function selectSearchedLyricSong(rowid) {
+  if (!rowid) return;
+  if (isLyricDeckLocked()) {
+    showToast('🔒 Easyslides is connected — click ✋ OVERRIDE first to select lyrics manually.', '#f59e0b');
+    return;
+  }
+  closeLyricLiveSearch();
+  const sel = document.getElementById('lyricSongResults');
+  if (sel) sel.value = String(rowid);
+  await loadSelectedLyricSong(rowid, true);
+}
+
+async function searchLyricDatabaseSongs(autoLoadFirst = false, projectFirstIfEnter = false) {
+  const q = document.getElementById('lyricQuickSearch').value.trim();
+  const listEl = document.getElementById('lyricLiveSearchList');
   try {
     const res = await fetch('api.php', {
       method: 'POST',
@@ -4786,15 +5312,49 @@ async function searchLyricDatabaseSongs(autoLoadFirst = false) {
     }).then(r => r.json());
 
     if (!res.ok) return;
+    lyricLastSearchItems = res.items || [];
+
     const sel = document.getElementById('lyricSongResults');
     sel.innerHTML = `<option value="">— ${res.total} songs in ${escapeHtml(lyricCurrentDb)} —</option>` +
-      res.items.map(it => `<option value="${it.rowid}">${escapeHtml(it.title1)}</option>`).join('');
+      lyricLastSearchItems.map(it => `<option value="${it.rowid}">${escapeHtml(it.title1)}</option>`).join('');
 
-    if (autoLoadFirst && res.items.length > 0) {
-      sel.value = res.items[0].rowid;
-      loadSelectedLyricSong(res.items[0].rowid, false);
+    if (q !== '' && listEl) {
+      listEl.style.display = 'flex';
+      if (lyricLastSearchItems.length === 0) {
+        listEl.innerHTML =
+          `<div class="lyric-search-head"><span>0 matches in ${escapeHtml(lyricCurrentDb)}</span><button type="button" class="btn btn-xs" style="padding:0 5px;" onclick="closeLyricLiveSearch()">✕</button></div>` +
+          `<div style="padding:10px; text-align:center; font-size:10px; color:var(--text-muted);">No songs matched "${escapeHtml(q)}". Try another keyword or switch DB above.</div>`;
+      } else {
+        listEl.innerHTML =
+          `<div class="lyric-search-head"><span>🔍 ${res.total} matches (click to project • Enter = #1)</span><button type="button" class="btn btn-xs" style="padding:0 5px;" onclick="closeLyricLiveSearch()">✕</button></div>` +
+          lyricLastSearchItems.slice(0, 35).map(it => {
+            const snippet = String(it.preview || '').replace(/\s+/g, ' ').trim();
+            const sub = [it.author || '', snippet].filter(Boolean).join(' • ');
+            return `
+              <div class="lyric-search-item" onclick="selectSearchedLyricSong(${Number(it.rowid)})">
+                <div class="lyric-search-item-title">${escapeHtml(it.title1)}</div>
+                ${sub ? `<div class="lyric-search-item-sub">${escapeHtml(sub)}</div>` : ''}
+              </div>
+            `;
+          }).join('');
+      }
+      if (projectFirstIfEnter && lyricLastSearchItems.length > 0) {
+        selectSearchedLyricSong(lyricLastSearchItems[0].rowid);
+        return;
+      }
+    } else if (listEl) {
+      listEl.style.display = 'none';
     }
-  } catch (e) {}
+
+    if (autoLoadFirst && lyricLastSearchItems.length > 0) {
+      sel.value = lyricLastSearchItems[0].rowid;
+      loadSelectedLyricSong(lyricLastSearchItems[0].rowid, false);
+    }
+  } catch (e) {
+    if (listEl && q !== '') {
+      listEl.innerHTML = `<div style="padding:8px; color:#fca5a5; font-size:10px;">Search failed — check api.php</div>`;
+    }
+  }
 }
 
 async function loadSelectedLyricSong(rowid, autoProjectSlide1 = true) {
@@ -4863,6 +5423,10 @@ function parseEasyslidesContentsToSlides(raw) {
 
 async function projectLyricSlideToObs(slideNo) {
   if (!lyricLoadedSlides.length) return;
+  if (isLyricDeckLocked()) {
+    showToast('🔒 Slides locked while Easyslides is connected — click ✋ OVERRIDE to unlock.', '#f59e0b');
+    return;
+  }
   lyricActiveSlideNo = Math.max(1, Math.min(lyricLoadedSlides.length, Number(slideNo)));
   const res = await lyricObsApi('push_slide', {
     title1: lyricLoadedTitle,
@@ -4878,6 +5442,10 @@ async function projectLyricSlideToObs(slideNo) {
 
 function stepLyricSlide(delta) {
   if (!lyricLoadedSlides.length) return;
+  if (isLyricDeckLocked()) {
+    showToast('🔒 Slides locked while Easyslides is connected — click ✋ OVERRIDE to unlock.', '#f59e0b');
+    return;
+  }
   const next = Math.max(1, Math.min(lyricLoadedSlides.length, (lyricActiveSlideNo || 1) + delta));
   projectLyricSlideToObs(next);
 }
@@ -4908,6 +5476,7 @@ function renderLyricSlideCards(activeNo) {
 
   const activeCard = document.getElementById(`lyric-card-${activeNo}`);
   if (activeCard) activeCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  renderManualOverrideUi();
 }
 
 async function toggleLyricBlack() {
@@ -4955,25 +5524,90 @@ function broadcastLyricCollisionToHud(st) {
   });
 }
 
-async function saveLyricOverlayStyle() {
-  const payload = {
+const lyricSyncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('megaobs_lyric_sync') : null;
+
+function syncLyricColorInputs(which, hex) {
+  const clean = String(hex || '').trim();
+  if (!/^#[0-9a-fA-F]{6}$/.test(clean)) return false;
+  if (which === 'text') {
+    const a = document.getElementById('cfgLyricTextColor');
+    const b = document.getElementById('cfgLyricTextColorPicker');
+    const c = document.getElementById('cfgLyricTextColorBar');
+    if (a) a.value = clean;
+    if (b) b.value = clean;
+    if (c) c.value = clean;
+  } else {
+    const a = document.getElementById('cfgLyricAccentColor');
+    const b = document.getElementById('cfgLyricAccentColorPicker');
+    const c = document.getElementById('cfgLyricAccentColorBar');
+    if (a) a.value = clean;
+    if (b) b.value = clean;
+    if (c) c.value = clean;
+  }
+  return true;
+}
+
+function buildLyricOverlayPayload() {
+  return {
     host: document.getElementById('cfgMcHost').value,
     port: Number(document.getElementById('cfgMcPort').value),
     service_type: Number(document.getElementById('cfgMcService').value),
     password: document.getElementById('cfgMcPass').value,
     theme: document.getElementById('cfgLyricTheme').value,
+    font_family: document.getElementById('cfgLyricFontFamily')?.value || 'sans',
     position: document.getElementById('cfgLyricPos').value,
     font_size: Number(document.getElementById('cfgLyricFontSize').value),
     bg_opacity: Number(document.getElementById('cfgLyricOpacity').value),
-    text_color: document.getElementById('cfgLyricTextColor').value,
-    accent_color: document.getElementById('cfgLyricAccentColor').value,
+    text_color: document.getElementById('cfgLyricTextColor').value || '#ffffff',
+    accent_color: document.getElementById('cfgLyricAccentColor').value || '#f97316',
     show_section: document.getElementById('cfgLyricShowSection').checked,
     show_title: document.getElementById('cfgLyricShowTitle').checked,
-    sync_church_hud: false
+    sync_church_hud: false,
+    manual_override: lyricManualOverride
   };
+}
+
+function onLyricColorInput(which, val) {
+  if (!syncLyricColorInputs(which, val)) return;
+  const payload = buildLyricOverlayPayload();
+  if (lyricSyncChannel) {
+    lyricSyncChannel.postMessage({ type: 'LYRIC_CONFIG_UPDATED', config: payload });
+  }
+  clearTimeout(lyricColorSaveTimer);
+  lyricColorSaveTimer = setTimeout(() => {
+    lyricObsApi('save_config', payload).catch(() => {});
+  }, 140);
+}
+
+async function saveLyricOverlayStyle() {
+  const payload = buildLyricOverlayPayload();
+  if (lyricSyncChannel) {
+    lyricSyncChannel.postMessage({ type: 'LYRIC_CONFIG_UPDATED', config: payload });
+  }
   broadcastLyricCollisionToHud(lyricObsState);
   await lyricObsApi('save_config', payload);
-  showToast('Updated Lyric Overlay Configuration', '#f97316');
+  showToast(`Lyric Style: ${payload.theme} (${payload.font_family})`, '#f97316');
+}
+
+async function testMulticastPort() {
+  const host = document.getElementById('cfgMcHost').value.trim() || '127.0.0.1';
+  const port = Number(document.getElementById('cfgMcPort').value || 9701);
+  const service_type = Number(document.getElementById('cfgMcService').value);
+  const password = document.getElementById('cfgMcPass').value;
+  const msgEl = document.getElementById('mcModalStatusMsg');
+  if (msgEl) msgEl.textContent = `Testing TCP connection to ${host}:${port}...`;
+
+  const res = await lyricObsApi('test_connection', { host, port, service_type, password });
+  if (res.ok && res.handshakeOk) {
+    if (msgEl) msgEl.textContent = `✅ ${res.message} (${res.latencyMs} ms)`;
+    showToast(`Easyslides Port OK (${res.latencyMs} ms)`, '#10b981');
+  } else if (res.portOpen) {
+    if (msgEl) msgEl.textContent = `⚠️ ${res.error || res.message}`;
+    showToast('Port open, handshake refused/no reply', '#f59e0b');
+  } else {
+    if (msgEl) msgEl.textContent = `❌ ${res.error || 'Cannot connect to port'}`;
+    showToast(`Cannot reach ${host}:${port}`, '#ef4444');
+  }
 }
 
 async function startMulticastDaemon() {
@@ -5013,8 +5647,13 @@ function applyLyricObsState(st) {
 
   document.getElementById('btnLyricBlack').classList.toggle('btn-danger', !!st.is_black);
   document.getElementById('btnLyricClear').classList.toggle('btn-orange', !!st.is_clear);
+  renderManualOverrideUi();
 
   if (st.item && Array.isArray(st.item.slides) && st.item.slides.length > 0) {
+    // When Manual Override is ON, never let background Easyslides multicast packets hijack the operator's deck
+    if (lyricManualOverride && st.mode === 'multicast') {
+      return;
+    }
     const incomingSig = `${st.item.title1}||${st.item.slides.length}`;
     const currentSig = `${lyricLoadedTitle}||${lyricLoadedSlides.length}`;
     if (st.mode === 'multicast' || !lyricLoadedSlides.length || incomingSig !== currentSig) {
@@ -5040,13 +5679,17 @@ async function loadInitialLyricAndHudState() {
       document.getElementById('cfgMcService').value = c.service_type ?? 1;
       document.getElementById('cfgMcPass').value = c.password || '';
       document.getElementById('cfgLyricTheme').value = c.theme || 'glass';
+      const fontEl = document.getElementById('cfgLyricFontFamily');
+      if (fontEl) fontEl.value = c.font_family || 'sans';
       document.getElementById('cfgLyricPos').value = c.position || 'bottom';
       document.getElementById('cfgLyricFontSize').value = c.font_size || 42;
       document.getElementById('cfgLyricOpacity').value = c.bg_opacity ?? 0.78;
-      document.getElementById('cfgLyricTextColor').value = c.text_color || '#ffffff';
-      document.getElementById('cfgLyricAccentColor').value = c.accent_color || '#f97316';
+      syncLyricColorInputs('text', c.text_color || '#ffffff');
+      syncLyricColorInputs('accent', c.accent_color || '#f97316');
       document.getElementById('cfgLyricShowSection').checked = c.show_section !== false;
       document.getElementById('cfgLyricShowTitle').checked = c.show_title !== false;
+      lyricManualOverride = !!c.manual_override;
+      renderManualOverrideUi();
       applyLyricObsState(res.state);
     }
   } catch (e) {}
@@ -5592,6 +6235,94 @@ function closePresetStudioDrawer() {
   initHudPresets();
 }
 
+function openSettingsDrawer(tab = 'obs') {
+  const iframe = document.getElementById('settingsStudioIframe');
+  const newTabBtn = document.getElementById('settingsStudioNewTabBtn');
+  if (newTabBtn) newTabBtn.href = `settings.php?tab=${encodeURIComponent(tab)}`;
+  if (iframe.src === 'about:blank' || !iframe.src.includes('settings.php')) {
+    iframe.src = `settings.php?tab=${encodeURIComponent(tab)}`;
+  } else {
+    try {
+      if (iframe.contentWindow && typeof iframe.contentWindow.switchSettingsTab === 'function') {
+        iframe.contentWindow.switchSettingsTab(tab);
+      }
+      if (iframe.contentWindow && typeof iframe.contentWindow.loadAllSettings === 'function') {
+        iframe.contentWindow.loadAllSettings();
+      }
+    } catch (e) {
+      iframe.src = `settings.php?tab=${encodeURIComponent(tab)}`;
+    }
+  }
+  document.getElementById('settingsStudioDrawer').classList.add('open');
+}
+
+function closeSettingsDrawer() {
+  document.getElementById('settingsStudioDrawer').classList.remove('open');
+  reloadAppliedSettingsFromServer('all');
+}
+
+async function reloadAppliedSettingsFromServer(section = 'all') {
+  try {
+    const res = await fetch('settings_api.php?action=get_all&_=' + Date.now(), { cache: 'no-store' });
+    const data = await res.json();
+    if (!data || !data.ok) return;
+
+    const cfg = data.obsWsConfig || {};
+    if (section === 'all' || section === 'obs' || section === 'macros') {
+      if (cfg.host) { state.host = cfg.host; const el = document.getElementById('wsHost'); if (el) el.value = cfg.host; }
+      if (cfg.port) { state.port = Number(cfg.port); const el = document.getElementById('wsPort'); if (el) el.value = cfg.port; }
+      if (cfg.password !== undefined) { state.password = cfg.password; const el = document.getElementById('wsPass'); if (el) el.value = cfg.password; }
+      if (cfg.connectionMode) { state.connectionMode = cfg.connectionMode; const el = document.getElementById('connModeSelect'); if (el) el.value = cfg.connectionMode; }
+      if (cfg.previewFps !== undefined) {
+        state.canvasOpts.previewFps = Number(cfg.previewFps);
+        const fpsSel = document.getElementById('selectPreviewFps');
+        if (fpsSel) fpsSel.value = String(cfg.previewFps);
+        if (typeof startBackgroundLoops === 'function') startBackgroundLoops();
+      }
+      state.canvasOpts.showBoxes = cfg.showBoxes !== false;
+      state.canvasOpts.showGrid = cfg.showGrid !== false;
+      state.canvasOpts.showSafeZones = cfg.showSafeZones !== false;
+      state.canvasOpts.showOsd = cfg.showOsd !== false;
+      document.getElementById('btnToggleBoxes')?.classList.toggle('active-toggle', state.canvasOpts.showBoxes);
+      document.getElementById('btnToggleGrid')?.classList.toggle('active-toggle', state.canvasOpts.showGrid);
+      document.getElementById('btnToggleSafe')?.classList.toggle('active-toggle', state.canvasOpts.showSafeZones);
+      document.getElementById('btnToggleOsd')?.classList.toggle('active-toggle', state.canvasOpts.showOsd);
+
+      if (Array.isArray(cfg.macros)) {
+        state.macros = cfg.macros;
+        renderMacroDeck();
+      }
+    }
+
+    if (section === 'all' || section === 'church' || section === 'lyrics') {
+      if (typeof loadInitialLyricAndHudState === 'function') {
+        loadInitialLyricAndHudState();
+      }
+      if (data.appSettings && data.appSettings.defaultDbFile) {
+        const dbSel = document.getElementById('lyricDbSelect');
+        if (dbSel && dbSel.value !== data.appSettings.defaultDbFile) {
+          const optExists = Array.from(dbSel.options).some(o => o.value === data.appSettings.defaultDbFile);
+          if (optExists) {
+            dbSel.value = data.appSettings.defaultDbFile;
+            if (typeof onLyricDbChange === 'function') onLyricDbChange();
+          }
+        }
+      }
+    }
+
+    if (data.appSettings && data.appSettings.defaultCountdownSec && !hudLocalTimerRunning) {
+      hudLocalTimerSec = Number(data.appSettings.defaultCountdownSec);
+      updateHudTimerReadout();
+    }
+  } catch (e) {}
+}
+
+window.addEventListener('message', (ev) => {
+  if (ev.data && ev.data.type === 'MEGAOBS_SETTINGS_UPDATED') {
+    reloadAppliedSettingsFromServer(ev.data.section || 'all');
+  }
+});
+
 function fallbackCopyText(txt) {
   const ta = document.createElement('textarea');
   ta.value = txt;
@@ -5860,14 +6591,37 @@ window.addEventListener('keydown', (e) => {
 });
 
 /* -------------------- BOOT MASTER ONE-SCREEN SYSTEM -------------------- */
+const initFpsSel = document.getElementById('selectPreviewFps');
+if (initFpsSel && INITIAL_CONFIG.previewFps !== undefined) {
+  const fpsStr = String(INITIAL_CONFIG.previewFps);
+  if (Array.from(initFpsSel.options).some(o => o.value === fpsStr)) {
+    initFpsSel.value = fpsStr;
+  }
+}
+if (INITIAL_APP_SETTINGS && INITIAL_APP_SETTINGS.defaultCountdownSec) {
+  hudLocalTimerSec = Number(INITIAL_APP_SETTINGS.defaultCountdownSec);
+  updateHudTimerReadout();
+}
 initHudPresets();
 loadInitialLyricAndHudState();
 searchLyricDatabaseSongs(true);
+initSundaySetlistPreset();
 enableSimulationMode();
 state.simMode = false;
 document.getElementById('btnSimMode').classList.remove('active-toggle');
 requestAnimationFrame(drawStudioStageFrame);
-connectObs();
+if (INITIAL_APP_SETTINGS.autoConnectObs !== false) {
+  connectObs();
+} else {
+  updateConnBadge('disconnected', 'MANUAL CONNECT');
+}
+if (INITIAL_APP_SETTINGS.autoStartMulticast) {
+  lyricObsApi('state').then(r => {
+    if (r && r.ok && r.state && !r.state.daemon_running) {
+      startMulticastDaemon();
+    }
+  }).catch(() => {});
+}
 </script>
 </body>
 </html>

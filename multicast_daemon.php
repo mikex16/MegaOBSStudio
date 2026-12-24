@@ -25,14 +25,22 @@ $pidFile = __DIR__ . '/obs_daemon.pid';
 file_put_contents($pidFile, (string)getmypid());
 
 /**
- * Get all candidate local IPv4 addresses on this machine
- * (Easyslides binds TcpListener to one of the active adapter IPs rather than 127.0.0.1)
+ * Resolve target IP list for connecting to Easyslides TCP Server.
+ * - If user explicitly specifies a remote IP/hostname (e.g. 192.168.0.155), connect directly to it.
+ * - If user leaves host blank, "auto", "localhost", or "127.0.0.1", try 127.0.0.1 and local NIC IPs
+ *   (because Easyslides on the same Windows PC often binds its TcpListener to an active adapter IP).
  */
-function getCandidateLocalIps(string $preferredHost = ''): array {
-    $candidates = [];
+function getTargetEasyslidesHosts(string $preferredHost = ''): array {
     $preferredHost = trim($preferredHost);
-    if ($preferredHost !== '' && $preferredHost !== '127.0.0.1' && strtolower($preferredHost) !== 'localhost') {
-        $candidates[] = $preferredHost;
+    $isLocalAlias = ($preferredHost === '' || strtolower($preferredHost) === 'auto' || $preferredHost === '127.0.0.1' || strtolower($preferredHost) === 'localhost');
+
+    if (!$isLocalAlias) {
+        return [$preferredHost];
+    }
+
+    $candidates = [];
+    if ($preferredHost === '127.0.0.1' || strtolower($preferredHost) === 'localhost') {
+        $candidates[] = '127.0.0.1';
     }
     $hostIps = @gethostbynamel((string)@gethostname());
     if (is_array($hostIps)) {
@@ -56,7 +64,7 @@ function getCandidateLocalIps(string $preferredHost = ''): array {
  * Detect primary local LAN IPv4 address
  */
 function detectLocalLanIp(): string {
-    $ips = getCandidateLocalIps();
+    $ips = getTargetEasyslidesHosts('auto');
     return $ips[0] ?? '127.0.0.1';
 }
 
@@ -73,6 +81,7 @@ function loadObsConfig(): array {
         'nickname' => 'OBS-Overlay',
         'enabled' => true,
         'theme' => 'glass',
+        'font_family' => 'sans',
         'font_size' => 42,
         'show_title' => true,
         'show_section' => true,
@@ -82,6 +91,7 @@ function loadObsConfig(): array {
         'text_color' => '#ffffff',
         'accent_color' => '#f97316',
         'sync_church_hud' => false,
+        'manual_override' => false,
     ];
     if (file_exists($configFile)) {
         $data = json_decode((string)@file_get_contents($configFile), true);
@@ -386,14 +396,21 @@ while (true) {
     $password = trim($cfg['password'] ?? '');
     $nickname = trim($cfg['nickname'] ?? 'OBS-Overlay');
 
-    $candidateIps = getCandidateLocalIps($configuredHost);
+    $candidateIps = getTargetEasyslidesHosts($configuredHost);
     $socket = false;
-    $host = $candidateIps[0] ?? '127.0.0.1';
+    $host = $candidateIps[0] ?? ($configuredHost ?: '127.0.0.1');
     $errno = 0;
     $errstr = '';
 
+    writeObsState([
+        'connection_status' => 'connecting',
+        'connection_message' => "Connecting to Easyslides TCP port {$host}:{$port}...",
+        'host' => $host,
+        'port' => $port,
+    ]);
+
     foreach ($candidateIps as $tryIp) {
-        $socket = @stream_socket_client("tcp://$tryIp:$port", $errno, $errstr, 0.8);
+        $socket = @stream_socket_client("tcp://$tryIp:$port", $errno, $errstr, 1.5);
         if ($socket) {
             $host = $tryIp;
             break;
@@ -402,9 +419,12 @@ while (true) {
 
     if (!$socket) {
         $ipListStr = implode(', ', array_slice($candidateIps, 0, 4));
+        $errDetail = trim($errstr) !== '' ? " ({$errstr})" : '';
         writeObsState([
             'connection_status' => 'disconnected',
-            'connection_message' => "Menunggu Easyslides Multicast (Port $port)... Sila buka Easyslides → tab 'Multicast' → klik butang 'Start Multicast'. (Tried IPs: $ipListStr)",
+            'connection_message' => "Cannot connect to Easyslides at {$ipListStr}:{$port}{$errDetail}. Retrying every 2s... Ensure Easyslides Multicast is started on port {$port}.",
+            'host' => $host,
+            'port' => $port,
         ]);
         sleep(2);
         continue;
@@ -426,6 +446,8 @@ while (true) {
     $showRunning = true;
     $isBlack = false;
     $isClear = false;
+    $wasManualOverride = !empty($cfg['manual_override']);
+    $pendingEasyslidesPatch = null;
 
     while (is_resource($socket) && !feof($socket)) {
         clearstatcache();
@@ -434,6 +456,15 @@ while (true) {
             fclose($socket);
             exit(0);
         }
+
+        // Check if operator toggled Manual Override OFF so we can resume latest Easyslides slide immediately
+        $liveCfg = loadObsConfig();
+        $isManualOverride = !empty($liveCfg['manual_override']);
+        if ($wasManualOverride && !$isManualOverride && is_array($pendingEasyslidesPatch)) {
+            writeObsState($pendingEasyslidesPatch);
+            $pendingEasyslidesPatch = null;
+        }
+        $wasManualOverride = $isManualOverride;
 
         $read = [$socket];
         $write = null;
@@ -508,6 +539,8 @@ while (true) {
                         writeObsState([
                             'connection_status' => 'connected',
                             'connection_message' => "Connected to Easyslides ($host:$port) as $assignedName",
+                            'host' => $host,
+                            'port' => $port,
                         ]);
                         // Request initial item state (Command 35 = RefreshCurrentItem, Command 18 = RemoteScreenConnected)
                         $initCmd = ($serviceType === 0) ? 18 : 35;
@@ -545,7 +578,7 @@ while (true) {
                         ];
                         $nextSlide = $currentItem['slides'][$curSlideNo] ?? null;
 
-                        writeObsState([
+                        $patch31 = [
                             'connection_status' => 'connected',
                             'mode' => 'multicast',
                             'show_running' => $showRunning,
@@ -556,7 +589,12 @@ while (true) {
                             'item' => $currentItem,
                             'active_slide' => $activeSlide,
                             'next_slide' => $nextSlide,
-                        ]);
+                        ];
+                        if (!empty(loadObsConfig()['manual_override'])) {
+                            $pendingEasyslidesPatch = $patch31;
+                        } else {
+                            writeObsState($patch31);
+                        }
 
                         // Confirm receipt of RemoteItemID (Command 19)
                         $confirm = buildSocketCommandXml(19, $clientSocketId, '', '', '', $pktRemoteItemId);
@@ -580,7 +618,7 @@ while (true) {
                         ];
                         $nextSlide = $currentItem['slides'][$curSlideNo] ?? null;
 
-                        writeObsState([
+                        $patch34 = [
                             'connection_status' => 'connected',
                             'mode' => 'multicast',
                             'show_running' => $showRunning,
@@ -588,19 +626,27 @@ while (true) {
                             'is_clear' => $isClear,
                             'cur_slide_no' => $curSlideNo,
                             'total_slides' => count($currentItem['slides']),
+                            'item' => $currentItem,
                             'active_slide' => $activeSlide,
                             'next_slide' => $nextSlide,
-                        ]);
+                        ];
+                        if (!empty(loadObsConfig()['manual_override'])) {
+                            $pendingEasyslidesPatch = $patch34;
+                        } else {
+                            writeObsState($patch34);
+                        }
                         break;
 
                     case 92: // ToClient_LiveBlackClearChanged ("black;clear;fade")
                         $parts = explode(';', $msg1);
                         $isBlack = ((int)($parts[0] ?? 0)) === 1;
                         $isClear = ((int)($parts[1] ?? 0)) === 1;
-                        writeObsState([
-                            'is_black' => $isBlack,
-                            'is_clear' => $isClear,
-                        ]);
+                        if (empty(loadObsConfig()['manual_override'])) {
+                            writeObsState([
+                                'is_black' => $isBlack,
+                                'is_clear' => $isClear,
+                            ]);
+                        }
                         break;
 
                     case 51: // ToClient_ReferenceAlertShow

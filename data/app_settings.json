@@ -1,0 +1,7 @@
+{
+    "defaultDbFile": "MasterLyricDB.db",
+    "autoConnectObs": true,
+    "autoStartMulticast": false,
+    "defaultCountdownSec": 300,
+    "uiLang": "both"
+}

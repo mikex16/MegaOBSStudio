@@ -34,6 +34,7 @@
       this.height = 1080;
 
       this.theme = {
+        name: 'natal-christmas',
         primaryGold: '#f5c242',
         primaryGoldRgb: [245, 194, 66],
         goldLight: '#ffea9f',
@@ -43,6 +44,10 @@
       // Particle simulation
       this.particles = [];
       this.numParticles = 90;
+
+      // Twinkling Christmas sky stars (Natal theme)
+      this.stars = [];
+      this.numStars = 55;
 
       // God rays simulation
       this.rays = [];
@@ -76,6 +81,7 @@
       const goldLt = computed.getPropertyValue('--gold-light').trim() || '#ffea9f';
       const accent = computed.getPropertyValue('--accent-cyan').trim() || '#38bdf8';
 
+      this.theme.name = document.body.getAttribute('data-theme') || 'natal-christmas';
       this.theme.primaryGold = pri;
       this.theme.goldLight = goldLt;
       this.theme.accentCyan = accent;
@@ -109,6 +115,18 @@
           pulseSpeed: Math.random() * 0.02 + 0.008,
           phase: Math.random() * Math.PI * 2,
           layer: Math.floor(Math.random() * 3) // 0: background blur, 1: mid, 2: crisp sharp
+        });
+      }
+
+      this.stars = [];
+      for (let i = 0; i < this.numStars; i++) {
+        this.stars.push({
+          x: Math.random() * this.width,
+          y: Math.random() * (this.height * 0.72),
+          size: Math.random() * 6 + 3,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 2.2 + 0.9,
+          isGold: Math.random() < 0.45
         });
       }
     }
@@ -194,6 +212,11 @@
       // 1. Draw Volumetric God Rays from Above
       this.drawGodRays(ctx, r, g, b);
 
+      // 1b. Draw Twinkling Starry Sky for Natal themes
+      if (this.theme.name === 'natal-christmas' || this.theme.name === 'natal-blue') {
+        this.drawTwinklingStars(ctx);
+      }
+
       // 2. Draw Star of Bethlehem (Bintang Betlehem)
       this.drawBethlehemStar(ctx, r, g, b);
 
@@ -233,6 +256,30 @@
         ctx.lineTo(endX + ray.width * 0.5, endY);
         ctx.lineTo(originX + 10, originY);
         ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    drawTwinklingStars(ctx) {
+      ctx.save();
+      for (let s of this.stars) {
+        const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(this.rayTime * s.speed + s.phase));
+        const len = s.size * (0.65 + 0.45 * tw);
+        ctx.strokeStyle = s.isGold
+          ? `rgba(254, 240, 138, ${0.55 * tw})`
+          : `rgba(224, 242, 254, ${0.65 * tw})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(s.x - len, s.y);
+        ctx.lineTo(s.x + len, s.y);
+        ctx.moveTo(s.x, s.y - len);
+        ctx.lineTo(s.x, s.y + len);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.75 * tw})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 1.3 * tw + 0.4, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();

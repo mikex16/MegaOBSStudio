@@ -25,6 +25,7 @@ $lyricUrl = 'obs.php' . ($qs !== '' ? ('?' . $qs) : '');
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
   <title>MegaOBS Unified 1080p Master Broadcast Overlay (Church HUD + Lyric Studio)</title>
+  <link rel="icon" type="image/png" href="./assets/logo-sib.png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {

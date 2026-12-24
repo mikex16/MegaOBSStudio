@@ -36,13 +36,13 @@
       // Master State
       this.state = {
         scene: 'landing', // 'landing', 'break', 'title', 'overlay', 'ending'
-        theme: 'natal-blue',
+        theme: 'natal-christmas',
         transparentBg: false,
 
         churchName: church.name || 'SIB KAWASAN PAPAR 2026',
-        churchMotto: church.motto || 'Tema: "Aku Kecil, Aku Berharga" • Mikha 5:1–3',
-        serviceTitle: church.serviceTitle || 'KEBAKTIAN NATAL & GRADUASI PKK',
-        serviceSubtitle: church.serviceSubtitle || 'GEREJA SIB KAYAU • 22 NOV 2026',
+        churchMotto: church.motto || 'Kristus Datang Membawa Pengharapan Bagi Dunia (Lukas 2:11)',
+        serviceTitle: church.serviceTitle || 'KEBAKTIAN NATAL 2026',
+        serviceSubtitle: church.serviceSubtitle || 'DEWAN KG MARAHANG • 5–6 DIS 2026',
 
         // Top Header Bar (LIVE Badge, Clock & Branding)
         headerVisible: true,
@@ -55,20 +55,20 @@
         headerShowCenterPill: true,
 
         // Landing Scene
-        landingTitle: 'KEBAKTIAN NATAL & GRADUASI PKK',
-        landingSubtitle: '"AKU KECIL, AKU BERHARGA" â€¢ GEREJA SIB KAYAU',
+        landingTitle: 'KEBAKTIAN NATAL 2026',
+        landingSubtitle: '"KRISTUS DATANG MEMBAWA PENGHARAPAN BAGI DUNIA" • DEWAN KG MARAHANG',
 
         // Sermon & Speaker
-        sermonTitle: defSermon.title || 'Aku Kecil, Aku Berharga',
-        sermonSeries: defSermon.series || 'Sambutan Natal & Graduasi PKK 2026',
-        speakerName: defSermon.speaker || 'Pta. Tinggih Sulog',
-        speakerRole: defSermon.role || 'Pengkhotbah Kebaktian Natal & Graduasi PKK',
-        sermonScripture: defSermon.scripture || 'Mikha 5:1â€“3',
+        sermonTitle: defSermon.title || 'Kristus Datang Membawa Pengharapan Bagi Dunia',
+        sermonSeries: defSermon.series || 'Sambutan Hari Natal Peringkat SIB Kawasan Papar 2026',
+        speakerName: defSermon.speaker || 'Rev Stephen Rining Upai',
+        speakerRole: defSermon.role || 'Pengkhotbah • Kebaktian Natal SIB Kawasan Papar',
+        sermonScripture: defSermon.scripture || 'Lukas 2:11',
 
         // Scripture HUD Overlay
-        scriptureRef: defScripture.ref || 'Mikha 5:1â€“3',
+        scriptureRef: defScripture.ref || 'Lukas 2:11',
         scriptureVersion: defScripture.version || 'Alkitab TB',
-        scriptureText: defScripture.text || 'Tetapi engkau, hai Betlehem Efrata, hai yang terkecil di antara kaum-kaum Yehuda, dari padamu akan bangkit bagi-Ku seorang yang akan memerintah Israel, yang permulaannya sudah sejak purbakala, sejak dahulu kala.',
+        scriptureText: defScripture.text || 'Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud.',
         scriptureVisible: false,
         scriptureFontSize: 32,
         scriptureFontFamily: 'sans',
@@ -91,7 +91,7 @@
 
         // Break Scene
         breakTitle: 'IBADAH AKAN BERSAMBUNG SEBENTAR LAGI',
-        breakDesc: 'Sesi Sambutan Natal & Upacara Graduasi PKK 2026 akan bersambung sebentar lagi. Sediakan hati & sukacita memuji Tuhan.',
+        breakDesc: 'Sesi Sambutan Hari Natal Peringkat SIB Kawasan Papar 2026 akan bersambung sebentar lagi. Sediakan hati & sukacita memuji Tuhan.',
         breakTotalSeconds: 180,
         breakRemainingSeconds: 180,
         breakTimerRunning: false,
@@ -102,6 +102,10 @@
         givingName: (church.giving && church.giving.accountName) || 'SIB PEKAN PAPAR',
         givingRef: (church.giving && church.giving.reference) || 'Persembahan / Perpuluhan',
         givingQrUrl: (church.giving && church.giving.qrCodeUrl) || './assets/qr-offering.jpg',
+        churchLogoUrl: (church.giving && church.giving.logoUrl) || './assets/logo-sib.png',
+        clockTimezone: 'Asia/Kuching',
+        clock24h: true,
+        chimeEnabled: true,
         givingLtVisible: false,
         givingQrSize: 96,
         givingPosMode: 'bottom-right', // 'bottom-right', 'bottom-left', 'center', 'top-right', 'top-left', 'custom'
@@ -115,13 +119,13 @@
         lyricLineCount: 2,
 
         // Socials & Contacts
-        socialFb: (church.socials && church.socials.facebook) || 'PKK SIB Kawasan Papar',
+        socialFb: (church.socials && church.socials.facebook) || 'SIB Kawasan Papar',
         socialYt: (church.socials && church.socials.youtube) || 'SIB Kawasan Papar',
         socialWa: (church.socials && church.socials.whatsapp) || '+60 1x-xxx xxxx',
 
         // Running Ticker
-        tickerText: church.ticker || 'Shalom! Selamat Datang ke Sambutan Natal & Graduasi PKK SIB Kawasan Papar 2026 â€¢ Tarikh: 22 Nov 2026 (Ahad 9.30 Pagi) â€¢ Tempat: Gereja SIB Kayau â€¢ Pengkhotbah: Pta. Tinggih Sulog â€¢ Tema: "Aku Kecil, Aku Berharga" (Mikha 5:1â€“3) â€¢ Warna Baju: Biru â€¢ Pengerusi PKK: Welter Lainor â€¢ Tuhan Yesus Memberkati!',
-        tickerBadge: 'INFO NATAL & PKK',
+        tickerText: church.ticker || 'Shalom! Selamat Datang ke Sambutan Hari Natal Peringkat SIB Kawasan Papar Tahun 2026 • Tema: "Kristus Datang Membawa Pengharapan Bagi Dunia" (Lukas 2:11) • Tarikh: 5 – 6 Disember 2026 • Tempat: Dewan Kg Marahang • Perasmi: Pta Tinggih Sulog • Pengkhotbah: Rev Stephen Rining Upai • Pengerusi: Pta Jolis Boliking • Tuhan Yesus Memberkati!',
+        tickerBadge: 'INFO NATAL 2026',
         tickerVisible: true,
         tickerFontSize: 26,
         tickerDuration: 28,
@@ -237,6 +241,8 @@
           // Merge fields safely
           const allowedFields = [
             'theme', 'churchName', 'churchMotto', 'serviceTitle', 'serviceSubtitle',
+            'landingTitle', 'landingSubtitle', 'socialFb', 'socialYt', 'socialWa',
+            'churchLogoUrl', 'givingQrUrl', 'clockTimezone', 'clock24h', 'chimeEnabled',
             'headerVisible', 'headerFontSize', 'headerOpacity', 'headerStyle',
             'liveBadgeText', 'headerShowClock', 'headerShowLive', 'headerShowCenterPill',
             'sermonTitle', 'sermonSeries',
@@ -376,6 +382,8 @@
       // Textual & layout fields
       const textFields = [
         'churchName', 'churchMotto', 'serviceTitle', 'serviceSubtitle',
+        'landingTitle', 'landingSubtitle', 'socialFb', 'socialYt', 'socialWa',
+        'churchLogoUrl', 'givingQrUrl', 'clockTimezone', 'clock24h', 'chimeEnabled',
         'headerVisible', 'headerFontSize', 'headerOpacity', 'headerStyle',
         'liveBadgeText', 'headerShowClock', 'headerShowLive', 'headerShowCenterPill',
         'tickerText', 'tickerBadge', 'tickerFontSize', 'tickerDuration',
@@ -428,6 +436,7 @@
         case 'UPDATE_BULK':
           if (msg.payload && typeof msg.payload === 'object') {
             Object.assign(this.state, msg.payload);
+            if (msg.payload.theme) this.applyTheme(msg.payload.theme);
             this.applyDomBindings();
             this.saveState();
           }
@@ -691,11 +700,18 @@
 
       // QR Code and Logo Images
       document.querySelectorAll('.data-giving-qr').forEach(el => {
-        if (el.tagName === 'IMG') el.src = this.state.givingQrUrl || './assets/qr-offering.jpg';
+        if (el.tagName === 'IMG') {
+          const targetSrc = this.state.givingQrUrl || './assets/qr-offering.jpg';
+          if (el.getAttribute('src') !== targetSrc) el.src = targetSrc;
+        }
       });
       document.querySelectorAll('.data-church-logo').forEach(el => {
-        if (el.tagName === 'IMG') el.src = './assets/logo-sib.png';
+        if (el.tagName === 'IMG') {
+          const targetSrc = this.state.churchLogoUrl || './assets/logo-sib.png';
+          if (el.getAttribute('src') !== targetSrc) el.src = targetSrc;
+        }
       });
+      this.chimeEnabled = this.state.chimeEnabled !== false;
 
       // Socials
       document.querySelectorAll('.data-social-fb').forEach(el => {
@@ -725,17 +741,21 @@
       if (topBar) {
         topBar.classList.toggle('hidden', this.state.headerVisible === false);
         const hSize = Math.max(14, Math.min(54, Number(this.state.headerFontSize || 24)));
-        const hOpac = Math.max(0.2, Math.min(1, Number(this.state.headerOpacity ?? 0.94)));
+        const hOpac = Math.max(0, Math.min(1, Number(this.state.headerOpacity ?? 0.94)));
         topBar.style.setProperty('--header-font-size', `${hSize}px`);
         topBar.style.setProperty('--header-bg-opacity', String(hOpac));
         topBar.setAttribute('data-header-style', this.state.headerStyle || 'solid-gold');
 
         const centerPillWrap = document.getElementById('headerCenterPillWrap');
         if (centerPillWrap) centerPillWrap.style.display = (this.state.headerShowCenterPill === false) ? 'none' : 'flex';
+        const showLive = this.state.headerShowLive !== false;
+        const showClock = this.state.headerShowClock !== false;
         const liveWrap = document.getElementById('headerLiveBadgeWrap');
-        if (liveWrap) liveWrap.style.display = (this.state.headerShowLive === false) ? 'none' : 'inline-flex';
+        if (liveWrap) liveWrap.style.display = showLive ? 'inline-flex' : 'none';
         const clockWrap = document.getElementById('headerClockWrap');
-        if (clockWrap) clockWrap.style.display = (this.state.headerShowClock === false) ? 'none' : 'flex';
+        if (clockWrap) clockWrap.style.display = showClock ? 'flex' : 'none';
+        const rightTelemetry = topBar.querySelector('.header-right-telemetry');
+        if (rightTelemetry) rightTelemetry.style.display = (showLive || showClock) ? 'flex' : 'none';
       }
 
       const speakerLt = document.getElementById('speakerLowerThird');
@@ -998,15 +1018,27 @@
       const update = () => {
         const now = new Date();
 
-        // 24-hr Time (Asia/Kuching GMT+8)
-        const timeOptions = {
-          hour12: false,
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          timeZone: 'Asia/Kuching'
-        };
-        const timeStr = new Intl.DateTimeFormat('en-GB', timeOptions).format(now);
+        const tz = this.state.clockTimezone || 'Asia/Kuching';
+        const use12h = this.state.clock24h === false;
+        let timeStr = '';
+        try {
+          const timeOptions = {
+            hour12: use12h,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            timeZone: tz
+          };
+          timeStr = new Intl.DateTimeFormat('en-GB', timeOptions).format(now).toUpperCase();
+        } catch (e) {
+          timeStr = new Intl.DateTimeFormat('en-GB', {
+            hour12: use12h,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            timeZone: 'Asia/Kuching'
+          }).format(now).toUpperCase();
+        }
 
         // Malay Day & Date (e.g. "AHAD, 15 NOV 2026")
         const days = ['AHAD', 'ISNIN', 'SELASA', 'RABU', 'KHAMIS', 'JUMAAT', 'SABTU'];

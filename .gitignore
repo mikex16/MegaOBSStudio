@@ -3,3 +3,4 @@ obs_daemon.pid
 *.lock
 config.local.php
 snapshots/*.png
+video_natal/

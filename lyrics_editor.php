@@ -21,6 +21,7 @@ $defaultDb = DEFAULT_DB_FILE;
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Easyslides Song & Lyric Studio</title>
+  <link rel="icon" type="image/png" href="./assets/logo-sib.png">
   <style>
     :root {
       --bg-body: #0f172a;
@@ -697,7 +698,7 @@ $defaultDb = DEFAULT_DB_FILE;
   <!-- Top Header -->
   <header class="topbar">
     <div class="brand">
-      <span>ðŸŽµ Easyslides Song & Lyric Studio</span>
+      <span>🎵 Easyslides Song & Lyric Studio</span>
     </div>
 
     <div style="display:flex; align-items:center; gap:8px;">
@@ -706,13 +707,13 @@ $defaultDb = DEFAULT_DB_FILE;
         <select id="dbSelect" onchange="onDatabaseChange()"></select>
       </div>
       <button class="btn btn-sm" onclick="openNewDbModal()" title="Create a new Easyslides .db file">+ New DB</button>
-      <button class="btn btn-sm" onclick="downloadCurrentDb()" title="Download current SQLite .db file">â¬‡ Download .db</button>
+      <button class="btn btn-sm" onclick="downloadCurrentDb()" title="Download current SQLite .db file">⬇️ Download .db</button>
     </div>
 
     <div style="display:flex; align-items:center; gap:8px;">
-      <a href="index.php" class="btn" title="Return to Master One-Screen MegaOBS Console">â¬… Master One-Screen Console</a>
-      <a href="obs.php" target="_blank" class="btn" title="Open 1080p Lyric Overlay">ðŸ“º Lyric Overlay</a>
-      <button class="btn btn-accent" onclick="openScraperModal()">ðŸŒ Scrape Songs</button>
+      <a href="index.php" class="btn" title="Return to Master One-Screen MegaOBS Console">⬅️ Master One-Screen Console</a>
+      <a href="obs.php" target="_blank" class="btn" title="Open 1080p Lyric Overlay">📺 Lyric Overlay</a>
+      <button class="btn btn-accent" onclick="openScraperModal()">🌐 Scrape Songs</button>
       <button class="btn btn-primary" onclick="newSongForm()">+ New Song</button>
     </div>
   </header>
@@ -723,7 +724,7 @@ $defaultDb = DEFAULT_DB_FILE;
     <aside class="sidebar">
       <div class="sidebar-controls">
         <div class="search-box">
-          <span class="search-icon">ðŸ”</span>
+          <span class="search-icon">🔍</span>
           <input type="search" id="searchInput" placeholder="Search title, artist, lyrics, or key..." oninput="debounceSearch()">
         </div>
         <div class="filter-row">
@@ -731,9 +732,9 @@ $defaultDb = DEFAULT_DB_FILE;
             <option value="">All Artists / Authors</option>
           </select>
           <select id="sortSelect" onchange="loadSongs(1)">
-            <option value="title_asc">Title (A â†’ Z)</option>
-            <option value="title_desc">Title (Z â†’ A)</option>
-            <option value="author_asc">Artist (A â†’ Z)</option>
+            <option value="title_asc">Title (A → Z)</option>
+            <option value="title_desc">Title (Z → A)</option>
+            <option value="author_asc">Artist (A → Z)</option>
             <option value="recent">Recently Modified</option>
           </select>
         </div>
@@ -759,9 +760,9 @@ $defaultDb = DEFAULT_DB_FILE;
       <div class="sidebar-footer">
         <span id="songCountInfo">0 songs</span>
         <div style="display:flex; align-items:center; gap:6px;">
-          <button class="btn btn-sm" id="prevPageBtn" onclick="changePage(-1)">â—€ Prev</button>
+          <button class="btn btn-sm" id="prevPageBtn" onclick="changePage(-1)">◀ Prev</button>
           <span id="pageInfo">1 / 1</span>
-          <button class="btn btn-sm" id="nextPageBtn" onclick="changePage(1)">Next â–¶</button>
+          <button class="btn btn-sm" id="nextPageBtn" onclick="changePage(1)">Next ▶</button>
         </div>
       </div>
     </aside>
@@ -773,13 +774,13 @@ $defaultDb = DEFAULT_DB_FILE;
           <div style="display:flex; align-items:center; gap:10px;">
             <h2 id="editorHeading" style="font-size:16px; font-weight:700;">Edit Song</h2>
             <span id="lastModifiedBadge" style="font-size:12px; color:var(--text-muted);"></span>
-            <a id="sourceUrlLink" href="#" target="_blank" style="font-size:12px; color:#60a5fa; display:none; text-decoration:none;">ðŸ”— View Source</a>
+            <a id="sourceUrlLink" href="#" target="_blank" style="font-size:12px; color:#60a5fa; display:none; text-decoration:none;">🔗 View Source</a>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <button class="btn btn-sm" onclick="toggleMoreFields()" id="moreFieldsBtn">âš™ï¸ More Easyslides Fields</button>
-            <button class="btn btn-sm" onclick="openCopyModal(false)" id="copySingleBtn" title="Copy this song to Hari Malaysia 2025.db or another DB">ðŸ“‹ Copy to Another DB...</button>
-            <button class="btn btn-sm btn-danger" onclick="deleteCurrentSong()" id="deleteSingleBtn">ðŸ—‘ Delete</button>
-            <button class="btn btn-success" onclick="saveCurrentSong()">ðŸ’¾ Save Song (Ctrl+S)</button>
+            <button class="btn btn-sm" onclick="toggleMoreFields()" id="moreFieldsBtn">⚙️ More Easyslides Fields</button>
+            <button class="btn btn-sm" onclick="openCopyModal(false)" id="copySingleBtn" title="Copy this song to Hari Malaysia 2025.db or another DB">📋 Copy to Another DB...</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteCurrentSong()" id="deleteSingleBtn">🗑️ Delete</button>
+            <button class="btn btn-success" onclick="saveCurrentSong()">💾 Save Song (Ctrl+S)</button>
           </div>
         </div>
 
@@ -853,7 +854,7 @@ $defaultDb = DEFAULT_DB_FILE;
         </div>
 
         <div style="display:flex; align-items:center; gap:6px;">
-          <button class="btn btn-sm btn-accent" onclick="stripChordsInEditor()" title="Remove chords, convert Bait/Reff/Bridge to [1]/[chorus]/[bridge], and format 2-line slides">âœ¨ Strip Chords & Format (Tanpa Chord)</button>
+          <button class="btn btn-sm btn-accent" onclick="stripChordsInEditor()" title="Remove chords, convert Bait/Reff/Bridge to [1]/[chorus]/[bridge], and format 2-line slides">✨ Strip Chords & Format (Tanpa Chord)</button>
           <button class="btn btn-sm" onclick="transformLyricsCase(true)" title="Convert lyrics to UPPERCASE (keep section tags lowercase)">UPPERCASE</button>
           <button class="btn btn-sm" onclick="transformLyricsCase(false)" title="Convert lyrics to Title Case">Title Case</button>
         </div>
@@ -867,7 +868,7 @@ $defaultDb = DEFAULT_DB_FILE;
 
         <div class="preview-wrap">
           <div class="preview-header">
-            <span>ðŸ–¥ Live Easyslides Screen Preview</span>
+            <span>🖥️ Live Easyslides Screen Preview</span>
             <span id="slideCountBadge">0 slides</span>
           </div>
           <div class="slides-container" id="slidesPreview"></div>
@@ -880,8 +881,8 @@ $defaultDb = DEFAULT_DB_FILE;
   <div class="modal-backdrop" id="scraperModal">
     <div class="modal">
       <div class="modal-header">
-        <span>ðŸŒ Scrape Song & Lyric (JRChord.com, LaguRohani.id & Alkitab.app)</span>
-        <button class="btn btn-sm" onclick="closeModal('scraperModal')">âœ•</button>
+        <span>🌐 Scrape Song & Lyric (JRChord.com, LaguRohani.id & Alkitab.app)</span>
+        <button class="btn btn-sm" onclick="closeModal('scraperModal')">✕</button>
       </div>
       <div class="modal-body">
         <div class="field">
@@ -903,7 +904,7 @@ $defaultDb = DEFAULT_DB_FILE;
         <div class="field">
           <label>Full Website / Songbooks Sync</label>
           <p style="font-size:12.5px; color:var(--text-muted); line-height:1.45;">
-            Sync all songs from <code>jrchord.com</code> (~1,196 songs), <code>lagurohani.id</code> (~3,143 songs â†’ <code>MasterLyricDB.db</code>), or <code>alkitab.app/songs</code> (23 Indonesian Christian Songbooks â†’ separate <code>KJ.db</code>, <code>PKJ.db</code>, <code>NKB.db</code>, <code>NKI.db</code>, etc.).
+            Sync all songs from <code>jrchord.com</code> (~1,196 songs), <code>lagurohani.id</code> (~3,143 songs → <code>MasterLyricDB.db</code>), or <code>alkitab.app/songs</code> (23 Indonesian Christian Songbooks → separate <code>KJ.db</code>, <code>PKJ.db</code>, <code>NKB.db</code>, <code>NKI.db</code>, etc.).
           </p>
         </div>
 
@@ -920,9 +921,9 @@ $defaultDb = DEFAULT_DB_FILE;
       </div>
       <div class="modal-footer" style="flex-wrap:wrap;">
         <button class="btn" onclick="closeModal('scraperModal')">Close</button>
-        <button class="btn btn-primary" onclick="triggerFullScrape('jrchord')">ðŸš€ Sync JRChord.com</button>
-        <button class="btn btn-accent" onclick="triggerFullScrape('lagurohani')">ðŸš€ Sync LaguRohani.id</button>
-        <button class="btn btn-success" onclick="triggerFullScrape('alkitab')">ðŸ“š Sync Alkitab.app (23 Books)</button>
+        <button class="btn btn-primary" onclick="triggerFullScrape('jrchord')">🚀 Sync JRChord.com</button>
+        <button class="btn btn-accent" onclick="triggerFullScrape('lagurohani')">🚀 Sync LaguRohani.id</button>
+        <button class="btn btn-success" onclick="triggerFullScrape('alkitab')">📚 Sync Alkitab.app (23 Books)</button>
       </div>
     </div>
   </div>
@@ -931,8 +932,8 @@ $defaultDb = DEFAULT_DB_FILE;
   <div class="modal-backdrop" id="copyModal">
     <div class="modal" style="max-width:460px;">
       <div class="modal-header">
-        <span>ðŸ“‹ Copy Song(s) to Another Easyslides DB</span>
-        <button class="btn btn-sm" onclick="closeModal('copyModal')">âœ•</button>
+        <span>📋 Copy Song(s) to Another Easyslides DB</span>
+        <button class="btn btn-sm" onclick="closeModal('copyModal')">✕</button>
       </div>
       <div class="modal-body">
         <p id="copyModalDesc" style="font-size:13px; color:var(--text-muted);"></p>
@@ -941,7 +942,7 @@ $defaultDb = DEFAULT_DB_FILE;
           <select id="copyTargetDbSelect"></select>
         </div>
         <div class="field" id="copyPrefixField">
-          <label>Optional Number Prefix (e.g. "6" â†’ "6. SONG TITLE" like Hari Malaysia 2025.db)</label>
+          <label>Optional Number Prefix (e.g. "6" → "6. SONG TITLE" like Hari Malaysia 2025.db)</label>
           <input type="text" id="copyPrefixInput" placeholder="Leave blank to keep original title">
         </div>
       </div>
@@ -956,8 +957,8 @@ $defaultDb = DEFAULT_DB_FILE;
   <div class="modal-backdrop" id="newDbModal">
     <div class="modal" style="max-width:440px;">
       <div class="modal-header">
-        <span>âž• Create New Easyslides Database</span>
-        <button class="btn btn-sm" onclick="closeModal('newDbModal')">âœ•</button>
+        <span>➕ Create New Easyslides Database</span>
+        <button class="btn btn-sm" onclick="closeModal('newDbModal')">✕</button>
       </div>
       <div class="modal-body">
         <p style="font-size:12.5px; color:var(--text-muted);">
@@ -1407,7 +1408,7 @@ $defaultDb = DEFAULT_DB_FILE;
       container.innerHTML = sections.map((s, idx) => `
         <div class="slide-card" style="cursor:pointer;" onclick="projectSlideFromEditor(${idx + 1})" title="Click to send Slide #${idx + 1} to OBS Overlay">
           <span class="slide-badge">${escapeHtml(s.tag)}</span>
-          <span class="slide-num">#${idx + 1} â€¢ Click â†’ OBS</span>
+          <span class="slide-num">#${idx + 1} • Click → OBS</span>
           ${s.isFirstOfSection ? `<div class="slide-heading">${escapeHtml(s.tag)}</div>` : ''}
           <div class="slide-lyrics">${escapeHtml(s.text)}</div>
         </div>

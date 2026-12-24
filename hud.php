@@ -19,14 +19,15 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>SIB Kawasan Papar 2026 - Kebaktian Natal & Graduasi PKK</title>
+  <title>SIB Kawasan Papar 2026 - Kebaktian Natal (Dewan Kg Marahang)</title>
+  <link rel="icon" type="image/png" href="./assets/logo-sib.png">
 
   <!-- Google Fonts: Cinzel & Plus Jakarta Sans & Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/church-hud.css">
+  <link rel="stylesheet" href="./css/church-hud.css?v=<?= @filemtime(__DIR__ . '/css/church-hud.css') ?: time() ?>">
 
   <!-- Immediate Transparent Mode Detector for OBS Studio -->
   <script>
@@ -47,7 +48,7 @@
     })();
   </script>
 </head>
-<body data-theme="natal-blue">
+<body data-theme="natal-christmas">
 
   <!-- Master 1080p Viewport Locked to 1920x1080 for OBS -->
   <div id="church-viewport">
@@ -80,13 +81,13 @@
         </div>
         <div class="church-title-wrap">
           <span class="church-name-text data-church-name">SIB KAWASAN PAPAR 2026</span>
-          <span class="church-sub-text data-service-subtitle">GEREJA SIB KAYAU &bull; 22 NOV 2026</span>
+          <span class="church-sub-text data-service-subtitle">DEWAN KG MARAHANG &bull; 5–6 DIS 2026</span>
         </div>
       </div>
 
       <div class="header-center-info" id="headerCenterPillWrap">
         <div class="header-service-pill">
-          <span class="data-service-title">NATAL &amp; GRADUASI PKK</span>
+          <span class="data-service-title">KEBAKTIAN NATAL 2026</span>
         </div>
       </div>
 
@@ -97,7 +98,7 @@
         </div>
         <div class="clock-telemetry" id="headerClockWrap">
           <span class="clock-time-val data-clock-time">09:30:00</span>
-          <span class="clock-date-val data-clock-date">AHAD, 22 NOV 2026</span>
+          <span class="clock-date-val data-clock-date">SABTU, 5 DIS 2026</span>
         </div>
       </div>
     </header>
@@ -110,7 +111,7 @@
         <div class="social-item">
           <!-- Facebook SVG -->
           <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-          <span class="data-social-fb">PKK SIB Kawasan Papar</span>
+          <span class="data-social-fb">SIB Kawasan Papar</span>
         </div>
         <div class="social-item">
           <!-- YouTube SVG -->
@@ -118,26 +119,26 @@
           <span class="data-social-yt">SIB Kawasan Papar</span>
         </div>
         <div class="social-item">
-          <!-- Shirt Icon / Dress Code Pill -->
-          <span style="display: inline-flex; align-items: center; gap: 6px; color: #93c5fd; font-weight: 700; font-size: 0.8rem; background: rgba(29, 78, 216, 0.35); padding: 3px 10px; border-radius: 12px; border: 1px solid #38bdf8;">
-            ðŸ‘” WARNA BAJU: BIRU
+          <!-- Event Date & Venue Pill -->
+          <span style="display: inline-flex; align-items: center; gap: 6px; color: #fef08a; font-weight: 700; font-size: 0.8rem; background: rgba(185, 28, 28, 0.45); padding: 3px 10px; border-radius: 12px; border: 1px solid #f5c242;">
+            🎄 5–6 DIS 2026 &bull; DEWAN KG MARAHANG
           </span>
         </div>
       </div>
 
       <div class="bottom-motto data-church-motto">
-        "Tema: Aku Kecil, Aku Berharga &bull; Mikha 5:1â€“3"
+        "Kristus Datang Membawa Pengharapan Bagi Dunia &bull; Lukas 2:11"
       </div>
     </footer>
 
     <!-- Running Marquee Ticker -->
     <div class="church-ticker-wrap">
       <div class="ticker-label-badge">
-        <span class="data-ticker-badge">INFO NATAL &amp; PKK</span>
+        <span class="data-ticker-badge">INFO NATAL 2026</span>
       </div>
       <div class="ticker-content-track">
         <span class="ticker-inner-text data-ticker-text">
-          Shalom! Selamat Datang ke Kebaktian Natal &amp; Graduasi PKK SIB Kawasan Papar 2026 â€¢ Tema: "Aku Kecil, Aku Berharga" (Mikha 5:1â€“3) â€¢ Tempat: Gereja SIB Kayau â€¢ Pengkhotbah: Pta. Tinggih Sulog â€¢ Tarikh: 22 Nov 2026 (Ahad 9.30 Pagi) â€¢ Warna Baju: Biru â€¢ Pengerusi PKK: Welter Lainor â€¢ Tuhan Yesus Memberkati!
+          Shalom! Selamat Datang ke Sambutan Hari Natal Peringkat SIB Kawasan Papar Tahun 2026 • Tema: "Kristus Datang Membawa Pengharapan Bagi Dunia" (Lukas 2:11) • Tarikh: 5 – 6 Disember 2026 • Tempat: Dewan Kg Marahang • Perasmi: Pta Tinggih Sulog • Pengkhotbah: Rev Stephen Rining Upai • Pengerusi: Pta Jolis Boliking • Tuhan Yesus Memberkati!
         </span>
       </div>
     </div>
@@ -148,28 +149,28 @@
     <div id="scene-landing" class="scene-container scene-landing">
       <div class="landing-center-deck">
         <div class="festive-ribbon-tag">
-          <span>ðŸŒŸ PELAYANAN KANAK-KANAK SIB KAWASAN PAPAR ðŸŒŸ</span>
+          <span>🎄 SAMBUTAN HARI NATAL PERINGKAT SIB KAWASAN PAPAR 2026 🌟</span>
         </div>
 
-        <h1 class="landing-hero-title data-landing-title">KEBAKTIAN NATAL &amp; GRADUASI PKK</h1>
-        <div class="landing-hero-subtitle data-landing-subtitle">"AKU KECIL, AKU BERHARGA" &bull; GEREJA SIB KAYAU</div>
+        <h1 class="landing-hero-title data-landing-title">KEBAKTIAN NATAL 2026</h1>
+        <div class="landing-hero-subtitle data-landing-subtitle">"KRISTUS DATANG MEMBAWA PENGHARAPAN BAGI DUNIA" &bull; DEWAN KG MARAHANG</div>
 
         <!-- Event Detail Quick Pills -->
         <div class="event-pills-row">
           <div class="event-meta-pill highlight-gold">
-            <span>ðŸ“… 22 NOV 2026 (AHAD)</span>
-          </div>
-          <div class="event-meta-pill highlight-gold">
-            <span>â° 9.30 PAGI</span>
+            <span>📅 5 – 6 DISEMBER 2026</span>
           </div>
           <div class="event-meta-pill highlight-red">
-            <span>ðŸ“ GEREJA SIB KAYAU</span>
+            <span>📍 DEWAN KG MARAHANG</span>
           </div>
           <div class="event-meta-pill highlight-blue">
-            <span>ðŸ‘” WARNA BAJU: BIRU</span>
+            <span>⭐ PERASMI: PTA TINGGIH SULOG</span>
           </div>
           <div class="event-meta-pill highlight-gold">
-            <span>ðŸŽ¤ PTA. TINGGIH SULOG</span>
+            <span>🎤 PENGKHOTBAH: REV STEPHEN RINING UPAI</span>
+          </div>
+          <div class="event-meta-pill highlight-green">
+            <span>📖 LUKAS 2:11</span>
           </div>
         </div>
 
@@ -195,10 +196,10 @@
         <!-- Scripture Spotlight Card -->
         <div class="scripture-spotlight-card">
           <div class="scripture-verse-text data-scripture-text">
-            "Tetapi engkau, hai Betlehem Efrata, hai yang terkecil di antara kaum-kaum Yehuda, dari padamu akan bangkit bagi-Ku seorang yang akan memerintah Israel, yang permulaannya sudah sejak purbakala, sejak dahulu kala."
+            "Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud."
           </div>
           <div class="scripture-reference-badge data-scripture-ref">
-            MIKHA 5:1â€“3 (ALKITAB TB)
+            LUKAS 2:11 (ALKITAB TB)
           </div>
         </div>
       </div>
@@ -211,12 +212,12 @@
       <div class="break-layout-grid">
         <div class="break-left-deck">
           <div class="festive-ribbon-tag" style="margin-bottom: 12px;">
-            <span>ðŸŽ„ REHAT SEKETIKA &bull; PERSIAPAN ACARA ðŸŽ“</span>
+            <span>🎄 REHAT SEKETIKA &bull; KEBAKTIAN NATAL SIB KAWASAN PAPAR 2026 🌟</span>
           </div>
 
           <h1 class="break-hero-title data-break-title">IBADAH AKAN BERSAMBUNG</h1>
           <p class="break-message-desc data-break-desc">
-            Sesi Sambutan Natal &amp; Upacara Graduasi PKK 2026 akan bersambung sebentar lagi. Sediakan hati &amp; sukacita memuji Tuhan.
+            Sesi Sambutan Hari Natal Peringkat SIB Kawasan Papar 2026 akan bersambung sebentar lagi. Sediakan hati &amp; sukacita memuji Tuhan.
           </p>
 
           <div class="break-timer-cards-row">
@@ -226,12 +227,12 @@
             </div>
             <div class="break-mini-card">
               <span class="mini-card-label">TEMPAT KEBAKTIAN</span>
-              <span class="mini-card-value" style="font-size: 1.4rem;">GEREJA SIB KAYAU</span>
+              <span class="mini-card-value" style="font-size: 1.35rem;">DEWAN KG MARAHANG</span>
             </div>
           </div>
 
-          <div class="event-meta-pill highlight-blue" style="width: fit-content;">
-            <span>ðŸ‘” KOD WARNA BAJU: BIRU &bull; SIB KAWASAN PAPAR</span>
+          <div class="event-meta-pill highlight-red" style="width: fit-content;">
+            <span>🎄 5 – 6 DIS 2026 &bull; TEMA: LUKAS 2:11 &bull; SIB KAWASAN PAPAR</span>
           </div>
         </div>
 
@@ -284,7 +285,7 @@
           </div>
 
           <div class="giving-scripture-quote">
-            "Biarkanlah anak-anak itu datang kepada-Ku... sebab orang-orang seperti itulah yang empunya Kerajaan Sorga." &bull; Matius 19:14
+            "Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud." &bull; Lukas 2:11
           </div>
         </div>
       </div>
@@ -296,14 +297,14 @@
     <div id="scene-title" class="scene-container scene-title">
       <div class="title-center-deck">
         <div class="festive-ribbon-tag data-sermon-series">
-          SAMBUTAN NATAL &amp; GRADUASI PKK SIB KAWASAN PAPAR 2026
+          SAMBUTAN HARI NATAL PERINGKAT SIB KAWASAN PAPAR 2026
         </div>
 
-        <h1 class="title-sermon-hero data-sermon-title">"AKU KECIL, AKU BERHARGA"</h1>
+        <h1 class="title-sermon-hero data-sermon-title">"KRISTUS DATANG MEMBAWA PENGHARAPAN BAGI DUNIA"</h1>
 
         <div class="title-scripture-badge">
           <span>PETIKAN FIRMAN: </span>
-          <strong class="data-sermon-scripture">MIKHA 5:1â€“3</strong>
+          <strong class="data-sermon-scripture">LUKAS 2:11</strong>
         </div>
 
         <div class="speaker-profile-card">
@@ -312,13 +313,13 @@
             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
           </div>
           <div class="speaker-info-col">
-            <span class="speaker-role-label data-speaker-role">PENGKHOTBAH &bull; PENATUA SIB</span>
-            <span class="speaker-name-hero data-speaker-name">PTA. TINGGIH SULOG</span>
+            <span class="speaker-role-label data-speaker-role">PENGKHOTBAH &bull; KEBAKTIAN NATAL 2026</span>
+            <span class="speaker-name-hero data-speaker-name">REV STEPHEN RINING UPAI</span>
           </div>
         </div>
 
-        <div style="margin-top: 24px; font-size: 0.84rem; color: #93c5fd; letter-spacing: 1.5px; text-transform: uppercase;">
-          TEMPAT: <strong>GEREJA SIB KAYAU</strong> &bull; PENGERUSI PKK: <strong>WELTER LAINOR</strong>
+        <div style="margin-top: 24px; font-size: 0.84rem; color: #bfdbfe; letter-spacing: 1.5px; text-transform: uppercase;">
+          TEMPAT: <strong>DEWAN KG MARAHANG</strong> &bull; TARIKH: <strong>5 – 6 DIS 2026</strong> &bull; PERASMI: <strong>PTA TINGGIH SULOG</strong>
         </div>
       </div>
     </div>
@@ -334,22 +335,22 @@
         </div>
         <div class="lt-speaker-details">
           <div class="lt-sermon-header-row">
-            <span class="lt-sermon-badge data-sermon-title">Aku Kecil, Aku Berharga</span>
-            <span class="lt-sermon-ref-pill data-sermon-scripture">Mikha 5:1-3</span>
+            <span class="lt-sermon-badge data-sermon-title">Kristus Datang Membawa Pengharapan Bagi Dunia</span>
+            <span class="lt-sermon-ref-pill data-sermon-scripture">Lukas 2:11</span>
           </div>
-          <span class="lt-speaker-name data-speaker-name">Pta. Tinggih Sulog</span>
-          <span class="lt-speaker-title data-speaker-role">Pengkhotbah &bull; Mikha 5:1â€“3</span>
+          <span class="lt-speaker-name data-speaker-name">Rev Stephen Rining Upai</span>
+          <span class="lt-speaker-title data-speaker-role">Pengkhotbah &bull; Kebaktian Natal SIB Kawasan Papar</span>
         </div>
       </div>
 
       <!-- Scripture HUD Banner -->
       <div id="scriptureHud" class="church-scripture-hud">
         <div class="scripture-hud-header">
-          <span class="scripture-ref-pill data-scripture-ref">MIKHA 5:1â€“3</span>
+          <span class="scripture-ref-pill data-scripture-ref">LUKAS 2:11</span>
           <span class="scripture-version-tag data-scripture-version">ALKITAB TB</span>
         </div>
         <div class="scripture-body-text data-scripture-text">
-          "Tetapi engkau, hai Betlehem Efrata, hai yang terkecil di antara kaum-kaum Yehuda, dari padamu akan bangkit bagi-Ku seorang yang akan memerintah Israel, yang permulaannya sudah sejak purbakala, sejak dahulu kala."
+          "Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud."
         </div>
       </div>
 
@@ -390,41 +391,41 @@
     <div id="scene-ending" class="scene-container scene-ending">
       <div class="ending-center-deck">
         <div class="festive-ribbon-tag">
-          <span>ðŸŒŸ TAHNIAH KEPADA SEMUA GRADUAN KANAK-KANAK PKK 2026! ðŸŽ“</span>
+          <span>🎄 SELAMAT MENYAMBUT HARI NATAL 2026 &bull; SIB KAWASAN PAPAR 🌟</span>
         </div>
 
         <h1 class="landing-hero-title" style="font-size: 3.2rem; margin-bottom: 20px;">TERIMA KASIH ATAS KEHADIRAN ANDA</h1>
 
         <!-- Benediction Scripture Card -->
         <div class="ending-benediction-card">
-          <div class="benediction-header">DOA BERKAT &amp; AMANAT ANAK-ANAK TUHAN</div>
+          <div class="benediction-header">DOA BERKAT NATAL &amp; PENGHARAPAN KRISTUS</div>
           <div class="benediction-text">
-            "Didiklah orang muda menurut jalan yang patut baginya, maka pada masa tuanya pun ia tidak akan menyimpang dari pada jalan itu. TUHAN memberkati engkau dan melindungi engkau; TUHAN menyinari engkau dengan wajah-Nya dan memberi engkau kasih karunia."
+            "Semoga Allah, sumber pengharapan, memenuhi kamu dengan segala sukacita dan damai sejahtera dalam iman kamu. TUHAN memberkati engkau dan melindungi engkau; TUHAN menyinari engkau dengan wajah-Nya dan memberi engkau kasih karunia."
           </div>
-          <div class="benediction-ref">AMSAL 22:6 &bull; BILANGAN 6:24â€“26</div>
+          <div class="benediction-ref">ROMA 15:13 &bull; BILANGAN 6:24–26</div>
         </div>
 
-        <!-- Weekly Service Schedule -->
+        <!-- Event Summary & Leadership Cards -->
         <div class="schedule-grid-row">
           <div class="schedule-card-item">
             <span class="schedule-day-badge">TARIKH</span>
-            <span class="schedule-event-name">22 Nov 2026</span>
-            <span class="schedule-event-time">Ahad 9.30 AM</span>
+            <span class="schedule-event-name">5 – 6 Dis 2026</span>
+            <span class="schedule-event-time">Sambutan Hari Natal</span>
           </div>
           <div class="schedule-card-item">
             <span class="schedule-day-badge">TEMPAT</span>
-            <span class="schedule-event-name">Gereja SIB Kayau</span>
-            <span class="schedule-event-time">Kawasan Papar</span>
+            <span class="schedule-event-name">Dewan Kg Marahang</span>
+            <span class="schedule-event-time">SIB Kawasan Papar</span>
           </div>
           <div class="schedule-card-item">
-            <span class="schedule-day-badge">TEMA</span>
-            <span class="schedule-event-name">Aku Kecil, Berharga</span>
-            <span class="schedule-event-time">Mikha 5:1â€“3</span>
+            <span class="schedule-day-badge">PENGKHOTBAH</span>
+            <span class="schedule-event-name">Rev Stephen Rining Upai</span>
+            <span class="schedule-event-time">Perasmi: Pta Tinggih Sulog</span>
           </div>
           <div class="schedule-card-item">
-            <span class="schedule-day-badge">ANJURAN</span>
-            <span class="schedule-event-name">Pelayanan Kanak-Kanak</span>
-            <span class="schedule-event-time">Welter Lainor</span>
+            <span class="schedule-day-badge">PENGERUSI</span>
+            <span class="schedule-event-name">Pta Jolis Boliking</span>
+            <span class="schedule-event-time">SIB Kawasan Papar 2026</span>
           </div>
         </div>
       </div>
@@ -433,9 +434,9 @@
   </div>
 
   <!-- Scripts -->
-  <script src="./js/presets.js"></script>
-  <script src="./js/church-canvas.js"></script>
-  <script src="./js/church-core.js"></script>
+  <script src="./js/presets.js?v=<?= @filemtime(__DIR__ . '/js/presets.js') ?: time() ?>"></script>
+  <script src="./js/church-canvas.js?v=<?= @filemtime(__DIR__ . '/js/church-canvas.js') ?: time() ?>"></script>
+  <script src="./js/church-core.js?v=<?= @filemtime(__DIR__ . '/js/church-core.js') ?: time() ?>"></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       window.churchApp = new window.ChurchCore();
